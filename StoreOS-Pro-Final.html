@@ -1,0 +1,2810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+
+  <!-- PWA Meta Tags -->
+  <meta name="application-name" content="StoreOS Pro">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="StoreOS">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#d4500a">
+  <meta name="msapplication-TileColor" content="#d4500a">
+  <meta name="description" content="StoreOS Pro — Complete General Store Management System with POS, Inventory, Customers, Orders, Reports">
+
+  <!-- Apple Touch Icons (inline SVG) -->
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23d4500a'/%3E%3Ctext x='90' y='125' text-anchor='middle' font-family='monospace' font-weight='bold' font-size='88' fill='white'%3ES%3C/text%3E%3C/svg%3E">
+
+  <!-- Web App Manifest (inline) -->
+  <link rel="manifest" href="data:application/json;charset=utf-8,%7B%22name%22%3A%22StoreOS%20Pro%22%2C%22short_name%22%3A%22StoreOS%22%2C%22description%22%3A%22Complete%20General%20Store%20Management%20System%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230f0f1a%22%2C%22theme_color%22%3A%22%23d4500a%22%2C%22orientation%22%3A%22any%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20192%20192%27%253E%253Crect%20width%3D%27192%27%20height%3D%27192%27%20rx%3D%2732%27%20fill%3D%27%2523d4500a%27%2F%253E%253Ctext%20x%3D%2796%27%20y%3D%27130%27%20text-anchor%3D%27middle%27%20font-family%3D%27monospace%27%20font-weight%3D%27bold%27%20font-size%3D%2790%27%20fill%3D%27white%27%253ES%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22192x192%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%2C%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%2C%253Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%253E%253Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%2780%27%20fill%3D%27%2523d4500a%27%2F%253E%253Ctext%20x%3D%27256%27%20y%3D%27360%27%20text-anchor%3D%27middle%27%20font-family%3D%27monospace%27%20font-weight%3D%27bold%27%20font-size%3D%27260%27%20fill%3D%27white%27%253ES%253C%2Ftext%253E%253C%2Fsvg%253E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%2C%22purpose%22%3A%22any%20maskable%22%7D%5D%2C%22screenshots%22%3A%5B%7B%22label%22%3A%22StoreOS%20POS%22%2C%22form_factor%22%3A%22wide%22%7D%5D%7D">
+
+  <!-- Splash screen color -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StoreOS Pro</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@300;400;500;600;700&display=swap');
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#0f0f1a;--ink3:#6b6b85;--ink4:#9898b0;
+  --paper:#f7f6f2;--paper2:#eeece6;--paper3:#e4e1d8;
+  --white:#fff;--border:#dbd8ce;--border2:#ccc8be;
+  --accent:#d4500a;--accent2:#b8420a;--accent-bg:#fdf0ea;
+  --green:#1e7a45;--green-bg:#e8f5ee;--green-bdr:#b8ddc8;
+  --red:#b83232;--red-bg:#fdecea;--red-bdr:#f2c0c0;
+  --yellow:#9a7000;--yellow-bg:#fdf7e3;--yellow-bdr:#e8d48a;
+  --blue:#1952a0;--blue-bg:#e8f0fb;--blue-bdr:#bad0f2;
+  --purple:#6030a0;--purple-bg:#f2eafa;--purple-bdr:#d0b8f0;
+  --teal:#0e7a6e;--teal-bg:#e6f5f3;--teal-bdr:#a8dcd8;
+  --shadow:0 1px 4px rgba(15,15,26,.08),0 4px 16px rgba(15,15,26,.06);
+  --radius:8px;
+}
+body{font-family:'Inter',sans-serif;background:var(--paper);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;font-size:14px;line-height:1.5}
+.login-screen{position:fixed;inset:0;background:#0f0f1a;display:flex;align-items:center;justify-content:center;z-index:9999}
+.login-box{background:#fff;border-radius:16px;padding:38px 34px;width:365px;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.logo2{font-family:'IBM Plex Mono',monospace;font-size:24px;font-weight:600;color:var(--accent);margin-bottom:2px}
+.logo2 b{color:var(--ink)}
+.lsub{font-size:12px;color:var(--ink3);margin-bottom:24px}
+.chip-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{padding:4px 11px;border:1.5px solid var(--border);border-radius:20px;font-size:12px;cursor:pointer;background:var(--paper)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+.lf{margin-bottom:12px}
+.lf label{display:block;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);margin-bottom:4px}
+.lf input{width:100%;padding:9px 12px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;outline:none}
+.lf input:focus{border-color:var(--accent)}
+.lbtn{width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer;margin-top:4px}
+.lbtn:hover{background:var(--accent2)}
+.lerr{color:var(--red);font-size:12px;margin-top:7px;text-align:center;min-height:16px}
+.topbar{background:var(--ink);color:#fff;display:flex;align-items:center;gap:12px;padding:0 16px;height:50px;position:sticky;top:0;z-index:100;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.logo{font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:15px;color:var(--accent);white-space:nowrap;flex-shrink:0}
+.logo b{color:#fff}
+.sep{width:1px;height:20px;background:rgba(255,255,255,.12);flex-shrink:0}
+.nav-tabs{display:flex;gap:1px;flex:1;overflow-x:auto;scrollbar-width:none}
+.nav-tabs::-webkit-scrollbar{display:none}
+.ntab{padding:5px 10px;border-radius:6px;color:rgba(255,255,255,.5);font-size:12.5px;font-weight:500;cursor:pointer;white-space:nowrap;transition:.12s}
+.ntab:hover{color:#fff;background:rgba(255,255,255,.08)}
+.ntab.active{color:#fff;background:var(--accent)}
+.badge{background:#ff6b2b;color:#fff;font-family:'IBM Plex Mono',monospace;font-size:10px;padding:1px 5px;border-radius:10px}
+.uchip{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.08);padding:4px 10px 4px 6px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,.07)}
+.uchip:hover{background:rgba(255,255,255,.15)}
+.uav{width:21px;height:21px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:#fff;flex-shrink:0}
+.main{flex:1;padding:20px;max-width:1440px;margin:0 auto;width:100%}
+.sec{display:none}.sec.active{display:block}
+.seh{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:18px;gap:10px;flex-wrap:wrap}
+.set{font-size:18px;font-weight:700;letter-spacing:-.3px}
+.ses{font-size:12px;color:var(--ink3);margin-top:2px}
+.sea{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.sg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:11px;margin-bottom:18px}
+.stat{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px}
+.sl{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--ink3);font-weight:600;margin-bottom:6px}
+.sv{font-family:'IBM Plex Mono',monospace;font-size:23px;font-weight:600;line-height:1}
+.ss{font-size:11px;color:var(--ink3);margin-top:3px}
+.s-a{border-top:3px solid var(--accent)}.s-g{border-top:3px solid var(--green)}.s-b{border-top:3px solid var(--blue)}.s-r{border-top:3px solid var(--red)}.s-p{border-top:3px solid var(--purple)}.s-t{border-top:3px solid var(--teal)}.s-y{border-top:3px solid var(--yellow)}
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow)}
+.ch{padding:12px 16px;border-bottom:1px solid var(--border);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:space-between}
+.cb{padding:14px 16px}
+.tb{display:flex;align-items:center;gap:7px;margin-bottom:12px;flex-wrap:wrap}
+.sw{flex:1;min-width:160px;position:relative}
+.sw input{width:100%;padding:7px 11px 7px 30px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:13px;outline:none;background:#fff}
+.sw input:focus{border-color:var(--accent)}
+.sw::before{content:'⌕';position:absolute;left:8px;top:50%;transform:translateY(-50%);font-size:15px;color:var(--ink4);pointer-events:none}
+select.fs{padding:6px 10px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:12.5px;background:#fff;color:var(--ink);outline:none;height:34px}
+select.fs:focus{border-color:var(--accent)}
+.btn{padding:6px 13px;border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:12.5px;font-weight:500;cursor:pointer;border:none;transition:.12s;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;height:32px}
+.bp{background:var(--accent);color:#fff}.bp:hover{background:var(--accent2)}
+.bs{background:#fff;color:var(--ink);border:1.5px solid var(--border)}.bs:hover{background:var(--paper2)}
+.bg{background:var(--green-bg);color:var(--green);border:1.5px solid var(--green-bdr)}.bg:hover{background:#d4eedd}
+.br{background:var(--red-bg);color:var(--red);border:1.5px solid var(--red-bdr)}.br:hover{background:#fad4d4}
+.bb{background:var(--blue-bg);color:var(--blue);border:1.5px solid var(--blue-bdr)}.bb:hover{background:#d4e4f8}
+.bpu{background:var(--purple-bg);color:var(--purple);border:1.5px solid var(--purple-bdr)}.bpu:hover{background:#e6d4f5}
+.btn-sm{height:26px;padding:2px 8px;font-size:11.5px}
+.btn-lg{height:40px;padding:8px 18px;font-size:14px;font-weight:600}
+.tc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden}
+table{width:100%;border-collapse:collapse}
+th{background:var(--paper);font-size:10.5px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);font-weight:600;padding:8px 12px;text-align:left;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none}
+th:hover{background:var(--paper3)}
+td{padding:8px 12px;font-size:13px;border-bottom:1px solid var(--paper2);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:var(--paper)}
+.mono{font-family:'IBM Plex Mono',monospace;font-size:11.5px}
+.pill{display:inline-flex;align-items:center;padding:2px 8px;border-radius:20px;font-size:11px;font-weight:500}
+.pg{background:var(--green-bg);color:var(--green)}.pr{background:var(--red-bg);color:var(--red)}.py{background:var(--yellow-bg);color:var(--yellow)}.pb{background:var(--blue-bg);color:var(--blue)}.pp{background:var(--purple-bg);color:var(--purple)}.pgr{background:var(--paper2);color:var(--ink3)}.pt{background:var(--teal-bg);color:var(--teal)}.pa{background:var(--accent-bg);color:var(--accent)}
+.ov{position:fixed;inset:0;background:rgba(10,10,20,.6);backdrop-filter:blur(3px);z-index:500;display:none;align-items:center;justify-content:center;padding:16px}
+.ov.open{display:flex}
+.modal{background:#fff;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.25);width:100%;max-width:510px;max-height:90vh;overflow-y:auto;animation:pop .17s ease}
+.mw{max-width:660px}
+@keyframes pop{from{transform:scale(.95);opacity:0}to{transform:scale(1);opacity:1}}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;border-bottom:1px solid var(--border)}
+.mt2{font-size:14.5px;font-weight:700}
+.mc{background:none;border:none;font-size:19px;cursor:pointer;color:var(--ink3);padding:2px 5px;border-radius:4px;line-height:1}
+.mc:hover{background:var(--paper)}
+.mb{padding:18px}
+.mf{padding:12px 20px;border-top:1px solid var(--border);display:flex;gap:7px;justify-content:flex-end}
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fg1{grid-template-columns:1fr}
+.fi{display:flex;flex-direction:column;gap:4px}
+.fi.s2{grid-column:span 2}
+.fi label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)}
+.fi input,.fi select,.fi textarea{padding:8px 10px;border:1.5px solid var(--border);border-radius:6px;font-family:'Inter',sans-serif;font-size:13px;color:var(--ink);outline:none;background:#fff;width:100%}
+.fi input:focus,.fi select:focus,.fi textarea:focus{border-color:var(--accent)}
+.fi textarea{resize:vertical;min-height:56px}
+.sale-layout{display:grid;grid-template-columns:1fr 345px;gap:16px}
+.cart-panel{background:#fff;border:1px solid var(--border);border-radius:var(--radius);display:flex;flex-direction:column;max-height:calc(100vh-120px);position:sticky;top:60px}
+.cart-hdr{padding:10px 14px;border-bottom:1px solid var(--border);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:space-between}
+.cart-body{flex:1;overflow-y:auto;padding:5px;min-height:120px;max-height:320px}
+.ci{display:flex;align-items:center;gap:6px;padding:6px;border-radius:5px}
+.ci:hover{background:var(--paper)}
+.cin{flex:1;font-size:12.5px;font-weight:500}
+.cin small{display:block;color:var(--ink4);font-size:11px;font-weight:400}
+.qb{width:20px;height:20px;border-radius:4px;border:1.5px solid var(--border);background:#fff;cursor:pointer;font-size:12px;display:flex;align-items:center;justify-content:center;padding:0}
+.qb:hover{background:var(--paper2)}
+.cip{font-family:'IBM Plex Mono',monospace;font-size:11.5px;min-width:50px;text-align:right}
+.cart-ftr{padding:11px 14px;border-top:1px solid var(--border)}
+.tr{display:flex;justify-content:space-between;align-items:center;padding:4px 0;font-size:12.5px}
+.trb{padding:7px 0 6px;border-top:1.5px solid var(--border);margin-top:5px}
+.tv{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.trb .tv{font-size:20px}
+.mini{width:58px;text-align:right;font-family:'IBM Plex Mono',monospace;padding:3px 6px;border:1.5px solid var(--border);border-radius:4px;font-size:12px}
+.mini:focus{outline:none;border-color:var(--accent)}
+.empty-cart{text-align:center;color:var(--ink4);padding:32px 16px}
+.scan-area{background:var(--ink);border-radius:10px;overflow:hidden;position:relative;min-height:180px;display:flex;align-items:center;justify-content:center}
+.scan-area video{width:100%;display:block}
+.scan-line{position:absolute;left:8%;right:8%;height:2px;background:#ff6b2b;opacity:.9;animation:scanmv 2s ease-in-out infinite}
+@keyframes scanmv{0%,100%{top:18%}50%{top:78%}}
+.scan-ghost{color:rgba(255,255,255,.3);font-size:12.5px;text-align:center;padding:26px;line-height:1.8}
+.scan-result{background:var(--paper);border:1.5px solid var(--border);border-radius:7px;padding:11px 13px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;min-height:38px}
+.qr-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.qr-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+.qr-card h4{font-size:12px;font-weight:600;line-height:1.3}
+.qsku{font-family:'IBM Plex Mono',monospace;font-size:10px;color:var(--ink3)}
+.ord-card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);margin-bottom:10px}
+.ord-hdr{padding:12px 16px;display:flex;align-items:center;gap:12px;cursor:pointer}
+.ord-hdr:hover{background:var(--paper)}
+.ord-body{padding:0 16px 14px;border-top:1px solid var(--paper2)}
+.oit{width:100%;border-collapse:collapse;margin-top:8px;font-size:12.5px}
+.oit th{background:var(--paper2);padding:6px 9px;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);font-weight:600}
+.oit td{padding:6px 9px;border-bottom:1px solid var(--paper2)}
+.oit tr:last-child td{border-bottom:none}
+.cc{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:14px 16px;display:flex;align-items:center;gap:14px;margin-bottom:9px}
+.cav{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;color:#fff;flex-shrink:0}
+.alert-item{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:12px 16px;display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.alert-item.low{border-left:3px solid var(--yellow)}.alert-item.out{border-left:3px solid var(--red)}.alert-item.exp{border-left:3px solid var(--purple)}
+.exp-row{display:flex;justify-content:space-between;align-items:center;padding:7px 0;border-bottom:1px solid var(--paper2);font-size:13px}
+.exp-row:last-child{border-bottom:none}
+.receipt{background:#fff;border:1.5px dashed var(--border2);border-radius:7px;padding:18px;font-family:'IBM Plex Mono',monospace;font-size:12px;line-height:1.7;max-width:300px;margin:0 auto}
+.rc{text-align:center}.rhr{border:none;border-top:1px dashed var(--border2);margin:7px 0}.rr{display:flex;justify-content:space-between}
+.rg{display:grid;grid-template-columns:repeat(auto-fit,minmax(265px,1fr));gap:16px}
+.rc2{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:16px}
+.rc2 h3{font-size:10.5px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:12px}
+.ri{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--paper2);font-size:13px}
+.ri:last-child{border-bottom:none}
+.rv{font-family:'IBM Plex Mono',monospace;font-weight:600}
+.shift-bar{background:var(--green-bg);border:1.5px solid var(--green-bdr);border-radius:var(--radius);padding:11px 16px;display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.loyalty-bar{background:var(--paper2);border-radius:4px;height:6px;overflow:hidden}
+.loyalty-fill{height:100%;border-radius:4px;transition:width .5s}
+.prog{background:var(--paper2);border-radius:4px;height:5px;overflow:hidden}
+.pf{height:100%;border-radius:4px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.divider{border:none;border-top:1px solid var(--border);margin:13px 0}
+.tm{color:var(--ink3)}.tg{color:var(--green)}.tr-c{color:var(--red)}.ty{color:var(--yellow)}.tb-c{color:var(--blue)}
+.bold{font-weight:600}.hidden{display:none!important}
+::-webkit-scrollbar{width:5px;height:5px}::-webkit-scrollbar-thumb{background:var(--border2);border-radius:4px}
+#toast{position:fixed;bottom:18px;right:18px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:var(--radius);font-size:13px;box-shadow:0 8px 24px rgba(0,0,0,.25);z-index:9999;transform:translateY(80px);opacity:0;transition:all .22s;max-width:300px}
+#toast.show{transform:translateY(0);opacity:1}
+#toast.ok{border-left:3px solid var(--green)}#toast.err{border-left:3px solid var(--red)}#toast.info{border-left:3px solid var(--blue)}
+@media(max-width:840px){.sale-layout,.g2,.g3{grid-template-columns:1fr}.fg{grid-template-columns:1fr}.fi.s2{grid-column:span 1}}
+@media print{.topbar,.tb,.btn,.nav-tabs,.sea,.login-screen{display:none!important}.receipt{border:none}@page{margin:5mm}}
+</style>
+</head>
+<body>
+<div class="login-screen" id="loginScreen">
+  <div class="login-box">
+    <div class="logo2">Store<b>OS</b> <span style="font-size:11px;font-family:'Inter',sans-serif;color:var(--ink3);font-weight:400">Pro</span></div>
+    <div class="lsub">Complete store management — sign in to continue</div>
+    <div class="lf"><label>Quick Access</label><div class="chip-row" id="loginChips"></div></div>
+    <div style="text-align:center;color:var(--ink4);font-size:11px;margin:7px 0">— or enter credentials —</div>
+    <div class="lf"><label>Username</label><input type="text" id="lUser" placeholder="username"></div>
+    <div class="lf"><label>PIN</label><input type="password" id="lPin" placeholder="••••" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="lbtn" onclick="doLogin()">Sign In →</button>
+    <div class="lerr" id="loginErr"></div>
+  </div>
+</div>
+<div class="topbar hidden" id="topbar">
+  <div class="logo">Store<b>OS</b></div>
+  <div class="sep"></div>
+  <div class="nav-tabs" id="navTabs">
+    <div class="ntab active" data-sec="dashboard">📊 Dashboard</div>
+    <div class="ntab" data-sec="pos">🛒 POS</div>
+    <div class="ntab" data-sec="inventory">📦 Inventory</div>
+    <div class="ntab" data-sec="customers">👤 Customers</div>
+    <div class="ntab" data-sec="orders">🚚 Orders</div>
+    <div class="ntab" data-sec="expenses">💸 Expenses</div>
+    <div class="ntab" data-sec="scanner">📷 Scanner</div>
+    <div class="ntab" data-sec="qr">⬛ QR Labels</div>
+    <div class="ntab" data-sec="alerts">🔔 Alerts <span class="badge" id="alertBadge">0</span></div>
+    <div class="ntab" data-sec="reports">📈 Reports</div>
+    <div class="ntab admin-tab hidden" data-sec="users">👥 Users</div>
+    <div class="ntab admin-tab hidden" data-sec="settings">⚙️ Settings</div>
+  </div>
+  <div class="sep"></div>
+  <div class="uchip" onclick="doLogout()" id="userChip">
+    <div class="uav" id="chipAv"></div>
+    <span id="chipName"></span>
+    <span style="opacity:.4;font-size:11px">↩</span>
+  </div>
+  <div id="dbStatus" style="margin-left:4px;cursor:pointer" onclick="showSetupScreen()" title="Database Settings"></div>
+</div>
+<div class="main hidden" id="mainWrap">
+<div class="sec active" id="sec-dashboard">
+  <div class="seh"><div><div class="set" id="dashGreet">Dashboard</div><div class="ses" id="dashDate"></div></div><div class="sea"><button class="btn bs" onclick="go('scanner')">📷 Scan</button><button class="btn bs" onclick="openShiftModal()">⏱ Shift</button><button class="btn bp" onclick="go('pos')">+ New Sale</button></div></div>
+  <div id="shiftBar"></div>
+  <div class="sg" id="dashStats"></div>
+  <div class="g2" style="margin-bottom:16px">
+    <div class="card"><div class="ch">Low / Out of Stock <button class="btn btn-sm bs" onclick="go('alerts')">All</button></div><div class="cb" style="padding:5px 0" id="dashLow"></div></div>
+    <div class="card"><div class="ch">Recent Sales</div><div class="cb" style="padding:5px 0" id="dashRecent"></div></div>
+  </div>
+  <div class="g2">
+    <div class="card"><div class="ch">7-Day Revenue</div><div class="cb"><canvas id="salesChart" height="105"></canvas></div></div>
+    <div class="card"><div class="ch">Top Categories</div><div class="cb" style="padding:5px 0" id="dashCats"></div></div>
+  </div>
+</div>
+<div class="sec" id="sec-pos">
+  <div class="seh"><div class="set">Point of Sale</div></div>
+  <div class="sale-layout">
+    <div>
+      <div class="tb">
+        <div class="sw" style="flex:1"><input type="text" id="posSearch" placeholder="Product, SKU, barcode…" oninput="renderPOS()"></div>
+        <select class="fs" id="posCat" onchange="renderPOS()"><option value="">All Categories</option></select>
+        <button class="btn bpu" onclick="go('scanner')">📷 Scan</button>
+        <select class="fs" id="posCust"><option value="">Walk-in</option></select>
+      </div>
+      <div class="tc"><table><thead><tr><th>Product</th><th>SKU</th><th>Price</th><th>Stock</th><th></th></tr></thead><tbody id="posTbody"></tbody></table></div>
+    </div>
+    <div class="cart-panel">
+      <div class="cart-hdr">🛒 Cart <span id="cartCnt" class="tm" style="font-weight:400;font-size:11.5px"></span><button class="btn btn-sm br" onclick="clearCart()">Clear</button></div>
+      <div class="cart-body" id="cartBody"><div class="empty-cart"><div style="font-size:28px">🛍️</div><div>Add items to start</div></div></div>
+      <div class="cart-ftr">
+        <div class="tr"><span>Subtotal</span><span class="tv" id="cSub">₹0.00</span></div>
+        <div class="tr"><span>Discount %</span><input class="mini" type="number" id="cDisc" min="0" max="100" value="0" oninput="calcCart()"></div>
+        <div class="tr"><span>Tax %</span><input class="mini" type="number" id="cTax" min="0" max="100" value="0" oninput="calcCart()"></div>
+        <div class="tr"><span>Payment</span><select class="fs" id="cPay" style="height:26px;font-size:11.5px;padding:2px 6px"><option value="cash">💵 Cash</option><option value="card">💳 Card</option><option value="mobile">📱 Mobile</option><option value="credit">🏦 Store Credit</option></select></div>
+        <div class="tr trb"><span style="font-weight:700;font-size:13.5px">Total</span><span class="tv" id="cTotal">₹0.00</span></div>
+        <div style="display:flex;gap:6px;margin-top:8px"><button class="btn bp btn-lg" style="flex:1" onclick="checkout()">✓ Checkout</button><button class="btn bs" onclick="holdCart()" title="Hold">⏸</button></div>
+        <div id="holdBar" style="margin-top:6px"></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="sec" id="sec-inventory">
+  <div class="seh"><div><div class="set">Inventory</div><div class="ses" id="invSub"></div></div><div class="sea"><button class="btn bs" onclick="expCSV()">⬇ CSV</button><button class="btn bs" onclick="impCSVModal()">⬆ Import</button><button class="btn bp" onclick="openItemModal()">+ Add Item</button></div></div>
+  <div class="tb">
+    <div class="sw"><input type="text" id="invSrch" placeholder="Name, SKU, barcode…" oninput="renderInv()"></div>
+    <select class="fs" id="invCat" onchange="renderInv()"><option value="">All Categories</option></select>
+    <select class="fs" id="invStk" onchange="renderInv()"><option value="">All Stock</option><option value="ok">In Stock</option><option value="low">Low</option><option value="out">Out</option><option value="exp">Expiring</option></select>
+    <select class="fs" id="invSrt" onchange="renderInv()"><option value="name">Name</option><option value="qty">Qty</option><option value="price">Price</option><option value="sku">SKU</option></select>
+  </div>
+  <div class="tc"><table><thead><tr><th onclick="srt('sku')">SKU</th><th onclick="srt('name')">Product</th><th onclick="srt('category')">Category</th><th onclick="srt('qty')">Stock</th><th onclick="srt('price')">Price</th><th onclick="srt('cost')">Cost</th><th>Margin</th><th>Status</th><th>Actions</th></tr></thead><tbody id="invTbody"></tbody></table></div>
+</div>
+<div class="sec" id="sec-customers">
+  <div class="seh"><div><div class="set">Customers &amp; Loyalty</div><div class="ses" id="custSub"></div></div><div class="sea"><button class="btn bp" onclick="openCustModal()">+ Add Customer</button></div></div>
+  <div class="tb">
+    <div class="sw"><input type="text" id="custSrch" placeholder="Name, phone, email…" oninput="renderCusts()"></div>
+    <select class="fs" id="custTier" onchange="renderCusts()"><option value="">All Tiers</option><option value="bronze">Bronze</option><option value="silver">Silver</option><option value="gold">Gold</option><option value="platinum">Platinum</option></select>
+  </div>
+  <div class="g2" style="margin-bottom:16px">
+    <div class="card"><div class="ch">Loyalty Tiers</div><div class="cb" id="tierBox"></div></div>
+    <div class="card"><div class="ch">Customer Stats</div><div class="cb" id="custStats"></div></div>
+  </div>
+  <div id="custList"></div>
+</div>
+<div class="sec" id="sec-orders">
+  <div class="seh"><div><div class="set">Supplier Orders</div><div class="ses" id="ordSub"></div></div><div class="sea"><button class="btn bp" onclick="openOrderModal()">+ New Order</button></div></div>
+  <div class="tb">
+    <select class="fs" id="ordSF" onchange="renderOrders()"><option value="">All Statuses</option><option value="draft">Draft</option><option value="pending">Pending</option><option value="ordered">Ordered</option><option value="received">Received</option><option value="cancelled">Cancelled</option></select>
+    <div class="sw"><input type="text" id="ordSrch" placeholder="Supplier, item…" oninput="renderOrders()"></div>
+  </div>
+  <div id="ordList"></div>
+</div>
+<div class="sec" id="sec-expenses">
+  <div class="seh"><div><div class="set">Expenses</div><div class="ses" id="expSub"></div></div><div class="sea"><button class="btn bp" onclick="openExpModal()">+ Add Expense</button></div></div>
+  <div class="sg" id="expStats"></div>
+  <div class="g2">
+    <div class="card"><div class="ch">Recent Expenses</div><div class="cb" style="padding:5px 0" id="expList"></div></div>
+    <div class="card"><div class="ch">By Category</div><div class="cb" style="padding:5px 0" id="expCats"></div></div>
+  </div>
+</div>
+<div class="sec" id="sec-scanner">
+  <div class="seh"><div><div class="set">Barcode &amp; QR Scanner</div><div class="ses">Scan or type to look up any product</div></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;max-width:800px">
+    <div>
+      <div style="display:flex;gap:7px;margin-bottom:10px"><button class="btn bp" id="startBtn" onclick="startScan()">▶ Start Camera</button><button class="btn bs hidden" id="stopBtn" onclick="stopScan()">⏹ Stop</button></div>
+      <div class="scan-area" id="scanArea"><video id="scanVid" autoplay playsinline muted style="display:none;width:100%"></video><div class="scan-line hidden" id="scanLine"></div><div class="scan-ghost" id="scanGhost">📷<br><br>Start Camera or use<br>USB/BT barcode scanner</div></div>
+      <div style="margin-top:12px"><label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);display:block;margin-bottom:5px">Barcode / SKU / QR</label><div style="display:flex;gap:6px"><input type="text" id="scanIn" placeholder="Scan or type…" style="flex:1;padding:8px 10px;border:1.5px solid var(--border);border-radius:var(--radius);font-family:'Inter',sans-serif;font-size:13px;outline:none" onkeydown="if(event.key==='Enter')doLookup()"><button class="btn bp" onclick="doLookup()">Look Up</button></div></div>
+    </div>
+    <div>
+      <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:6px">Scan Result</div>
+      <div class="scan-result" id="scanResult">— awaiting scan —</div>
+      <div id="scanCard" style="margin-top:12px"></div>
+    </div>
+  </div>
+</div>
+<div class="sec" id="sec-qr">
+  <div class="seh"><div><div class="set">QR Label Generator</div><div class="ses">Print shelf labels with encoded product info</div></div><div class="sea"><button class="btn bs" onclick="printAllQR()">🖨 Print All</button></div></div>
+  <div class="tb"><div class="sw"><input type="text" id="qrSrch" placeholder="Filter…" oninput="renderQR()"></div><select class="fs" id="qrCat" onchange="renderQR()"><option value="">All Categories</option></select></div>
+  <div class="qr-grid" id="qrGrid"></div>
+</div>
+<div class="sec" id="sec-alerts">
+  <div class="seh"><div class="set">Stock Alerts</div></div>
+  <div id="alertList"></div>
+</div>
+<div class="sec" id="sec-reports">
+  <div class="seh"><div><div class="set">Reports &amp; Analytics</div></div><div class="sea"><button class="btn bs" onclick="expSalesCSV()">⬇ Sales CSV</button><button class="btn bs" onclick="expExpCSV()">⬇ Expenses CSV</button></div></div>
+  <div class="rg" id="reportGrid"></div>
+  <div style="margin-top:16px" class="card">
+    <div class="ch">Sales History <select class="fs" id="histF" onchange="renderHist()" style="height:26px;font-size:11.5px;padding:2px 7px"><option value="all">All Time</option><option value="today">Today</option><option value="week">This Week</option><option value="month">This Month</option></select></div>
+    <div class="tc" style="border:none;box-shadow:none"><table><thead><tr><th>Date</th><th>Time</th><th>Customer</th><th>Cashier</th><th>Payment</th><th>Items</th><th>Disc</th><th>Tax</th><th>Total</th><th></th></tr></thead><tbody id="salesHistTbody"></tbody></table></div>
+  </div>
+</div>
+<div class="sec" id="sec-users">
+  <div class="seh"><div><div class="set">User Management</div><div class="ses">Staff accounts and role permissions</div></div><div class="sea"><button class="btn bp" onclick="openUserModal()">+ Add User</button></div></div>
+  <div id="userList"></div>
+</div>
+<div class="sec" id="sec-settings">
+  <div class="seh"><div class="set">Store Settings</div></div>
+  <div class="g2">
+    <div class="card"><div class="ch">Store Info</div><div class="cb"><div class="fg fg1" style="gap:10px"><div class="fi"><label>Store Name</label><input type="text" id="s_name"></div><div class="fi"><label>Address</label><input type="text" id="s_addr"></div><div class="fi"><label>Phone</label><input type="text" id="s_phone"></div><div class="fi"><label>Receipt Footer</label><textarea id="s_footer" style="min-height:48px"></textarea></div><button class="btn bp" onclick="saveSettings()">Save Settings</button></div></div></div>
+    <div class="card"><div class="ch">Loyalty Program</div><div class="cb"><div class="fg fg1" style="gap:10px"><div class="fi"><label>Points per ₹1 spent</label><input type="number" id="s_pts" min="1"></div><div class="fi"><label>Silver threshold (pts)</label><input type="number" id="s_sil"></div><div class="fi"><label>Gold threshold (pts)</label><input type="number" id="s_gld"></div><div class="fi"><label>Platinum threshold (pts)</label><input type="number" id="s_plt"></div><div class="fi"><label>Points to redeem ₹1</label><input type="number" id="s_rdm"></div><button class="btn bp" onclick="saveLoyalty()">Save Loyalty</button></div></div></div>
+    <div class="card"><div class="ch">Data</div><div class="cb" style="display:flex;flex-direction:column;gap:8px"><button class="btn bs" onclick="exportAll()">⬇ Export All (JSON)</button><button class="btn bs" onclick="importAll()">⬆ Import (JSON)</button><hr class="divider"><button class="btn br" onclick="clearAll()">🗑 Reset All Data</button></div></div>
+  </div>
+</div>
+</div>
+
+
+
+<!-- PWA Install Banner -->
+<div id="pwaInstallBanner" style="position:fixed;bottom:0;left:0;right:0;background:#0f0f1a;color:#fff;padding:14px 20px;display:flex;align-items:center;gap:14px;z-index:99999;transform:translateY(200px);transition:transform .35s cubic-bezier(.4,0,.2,1);box-shadow:0 -4px 24px rgba(0,0,0,.4);border-top:1px solid rgba(255,255,255,.1)">
+  <div style="width:40px;height:40px;background:#d4500a;border-radius:10px;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;font-size:18px;flex-shrink:0">S</div>
+  <div style="flex:1">
+    <div style="font-weight:600;font-size:14px">Install StoreOS Pro</div>
+    <div style="font-size:12px;opacity:.6;margin-top:1px">Add to home screen for offline access &amp; faster loading</div>
+  </div>
+  <button onclick="installPWA()" style="background:#d4500a;color:#fff;border:none;padding:9px 18px;border-radius:8px;font-family:'Inter',sans-serif;font-size:13.5px;font-weight:600;cursor:pointer;white-space:nowrap">Install App</button>
+  <button onclick="hidePWABanners()" style="background:rgba(255,255,255,.1);color:#fff;border:none;width:32px;height:32px;border-radius:6px;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;flex-shrink:0">×</button>
+</div>
+
+<!-- PWA Update Banner -->
+<div id="pwaUpdateBanner" style="position:fixed;top:58px;left:0;right:0;background:#1e7a45;color:#fff;padding:10px 20px;display:flex;align-items:center;gap:12px;z-index:99998;transform:translateY(-120px);transition:transform .35s cubic-bezier(.4,0,.2,1);box-shadow:0 4px 16px rgba(0,0,0,.3)">
+  <span style="font-size:16px">🔄</span>
+  <div style="flex:1;font-size:13.5px">A new version of StoreOS Pro is available</div>
+  <button onclick="reloadForUpdate()" style="background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.3);padding:6px 14px;border-radius:6px;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;cursor:pointer">Update Now</button>
+  <button onclick="hidePWABanners()" style="background:none;color:rgba(255,255,255,.7);border:none;cursor:pointer;font-size:18px">×</button>
+</div>
+
+<!-- SETUP / DB CONFIG SCREEN -->
+<div id="setupScreen" class="hidden" style="position:fixed;inset:0;background:#0f0f1a;display:flex;align-items:center;justify-content:center;z-index:10000;flex-direction:column;gap:0">
+  <div style="background:#fff;border-radius:16px;padding:38px 34px;width:480px;max-width:95vw;box-shadow:0 20px 60px rgba(0,0,0,.5)">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;color:#d4500a;margin-bottom:4px">Store<b style="color:#0f0f1a">OS</b> Pro</div>
+    <div style="font-size:12px;color:#6b6b85;margin-bottom:24px">Database Setup — choose how to store your data</div>
+
+    <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px">
+      <label style="display:flex;align-items:flex-start;gap:12px;padding:14px;border:2px solid #dbd8ce;border-radius:8px;cursor:pointer;transition:.12s" id="localModeBox">
+        <input type="radio" name="dbmode" value="local" style="margin-top:3px;accent-color:#d4500a" onchange="updateModeUI()" checked>
+        <div>
+          <div style="font-weight:600;font-size:13.5px">🟡 Local Storage (No Setup)</div>
+          <div style="font-size:12px;color:#6b6b85;margin-top:2px">Data stored in this browser. Fast to start, but data is device-only and lost if browser cache is cleared. Good for testing.</div>
+        </div>
+      </label>
+      <label style="display:flex;align-items:flex-start;gap:12px;padding:14px;border:2px solid #dbd8ce;border-radius:8px;cursor:pointer;transition:.12s" id="sbModeBox">
+        <input type="radio" name="dbmode" value="supabase" style="margin-top:3px;accent-color:#d4500a" onchange="updateModeUI()">
+        <div>
+          <div style="font-weight:600;font-size:13.5px">🔵 Supabase (Cloud Database — Recommended)</div>
+          <div style="font-size:12px;color:#6b6b85;margin-top:2px">Free PostgreSQL cloud database. Data synced across all devices and staff. Real production deployment.</div>
+        </div>
+      </label>
+    </div>
+
+    <div id="supabaseFields" class="hidden" style="background:#f7f6f2;border-radius:8px;padding:16px;margin-bottom:16px">
+      <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:#6b6b85;margin-bottom:12px">Supabase Configuration</div>
+      <div style="margin-bottom:10px">
+        <label style="font-size:11px;font-weight:600;color:#6b6b85;display:block;margin-bottom:4px">PROJECT URL</label>
+        <input type="text" id="sb_url" placeholder="https://xxxxxxxxxxxx.supabase.co" style="width:100%;padding:9px 11px;border:1.5px solid #dbd8ce;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;outline:none">
+      </div>
+      <div style="margin-bottom:12px">
+        <label style="font-size:11px;font-weight:600;color:#6b6b85;display:block;margin-bottom:4px">ANON PUBLIC KEY</label>
+        <input type="password" id="sb_key" placeholder="eyJhbGciOi..." style="width:100%;padding:9px 11px;border:1.5px solid #dbd8ce;border-radius:6px;font-family:'IBM Plex Mono',monospace;font-size:12.5px;outline:none">
+      </div>
+      <div style="display:flex;gap:8px">
+        <button onclick="showSQL()" style="flex:1;padding:9px;background:#e8f0fb;color:#1952a0;border:1.5px solid #bad0f2;border-radius:6px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer">📋 Get Setup SQL</button>
+        <a href="https://supabase.com" target="_blank" style="flex:1;padding:9px;background:#e8f5ee;color:#1e7a45;border:1.5px solid #b8ddc8;border-radius:6px;font-family:'Inter',sans-serif;font-size:12.5px;font-weight:600;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center">🔗 Create Free Account</a>
+      </div>
+      <div style="margin-top:10px;font-size:11.5px;color:#6b6b85;line-height:1.6">
+        <strong>Quick Setup:</strong> 1. Create free Supabase project → 2. Copy URL &amp; anon key above → 3. Run the Setup SQL in Supabase SQL Editor → 4. Click Connect
+      </div>
+    </div>
+
+    <div id="setupStatus" style="font-size:12.5px;color:#6b6b85;margin-bottom:12px;min-height:18px"></div>
+    <button onclick="saveDBConfig()" style="width:100%;padding:12px;background:#d4500a;color:#fff;border:none;border-radius:8px;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;cursor:pointer">Continue →</button>
+
+    <div style="text-align:center;margin-top:14px;font-size:11.5px;color:#9898b0">
+      <span onclick="DB_MODE='local';document.getElementById('setupScreen').classList.add('hidden');initApp()" style="cursor:pointer;text-decoration:underline">Skip setup — use local storage</span>
+    </div>
+  </div>
+</div>
+
+<!-- LOADING OVERLAY -->
+<div id="loadingOverlay" class="hidden" style="position:fixed;inset:0;background:#0f0f1a;display:flex;align-items:center;justify-content:center;z-index:9998;flex-direction:column;gap:16px">
+  <div style="font-family:'IBM Plex Mono',monospace;font-size:22px;font-weight:600;color:#d4500a">Store<b style="color:#fff">OS</b></div>
+  <div style="color:rgba(255,255,255,.5);font-size:13px">Loading data…</div>
+  <div style="width:48px;height:48px;border:3px solid rgba(255,255,255,.1);border-top-color:#d4500a;border-radius:50%;animation:spin 0.8s linear infinite"></div>
+  <style>@keyframes spin{to{transform:rotate(360deg)}}</style>
+</div>
+
+
+<!-- MODALS -->
+<div class="ov" id="itemOv"><div class="modal"><div class="mh"><div class="mt2" id="itemMT">Add Item</div><button class="mc" onclick="closeOv('itemOv')">×</button></div><div class="mb"><div class="fg"><div class="fi s2"><label>Item Name *</label><input type="text" id="f_name" placeholder="e.g. Jasmine Rice 5kg"></div><div class="fi"><label>SKU</label><input type="text" id="f_sku" placeholder="Auto-generated"></div><div class="fi"><label>Barcode / UPC</label><input type="text" id="f_bc"></div><div class="fi"><label>Category</label><select id="f_cat"><option value="">Select…</option><option>Grocery</option><option>Beverages</option><option>Snacks</option><option>Dairy</option><option>Bakery</option><option>Produce</option><option>Meat &amp; Seafood</option><option>Frozen</option><option>Household</option><option>Personal Care</option><option>Electronics</option><option>Stationery</option><option>Other</option></select></div><div class="fi"><label>Brand</label><input type="text" id="f_brand"></div><div class="fi"><label>Selling Price (₹) *</label><input type="number" id="f_price" step="0.01" min="0"></div><div class="fi"><label>Cost Price (₹)</label><input type="number" id="f_cost" step="0.01" min="0"></div><div class="fi"><label>Quantity *</label><input type="number" id="f_qty" min="0"></div><div class="fi"><label>Low Stock Alert</label><input type="number" id="f_low" value="5"></div><div class="fi"><label>Unit</label><select id="f_unit"><option>pcs</option><option>kg</option><option>g</option><option>L</option><option>ml</option><option>pack</option><option>box</option><option>dozen</option><option>bag</option></select></div><div class="fi"><label>Expiry Date</label><input type="date" id="f_exp"></div><div class="fi"><label>Supplier</label><input type="text" id="f_sup"></div><div class="fi"><label>Shelf Location</label><input type="text" id="f_loc" placeholder="e.g. Aisle 3-B"></div><div class="fi s2"><label>Notes</label><textarea id="f_notes"></textarea></div></div></div><div class="mf"><button class="btn bs" onclick="closeOv('itemOv')">Cancel</button><button class="btn bp" onclick="saveItem()">Save Item</button></div></div></div>
+
+<div class="ov" id="rstOv"><div class="modal" style="max-width:360px"><div class="mh"><div class="mt2">Adjust Stock</div><button class="mc" onclick="closeOv('rstOv')">×</button></div><div class="mb"><p style="font-size:13px;color:var(--ink3);margin-bottom:12px" id="rstName"></p><div class="fg fg1" style="gap:10px"><div class="fi"><label>Type</label><select id="rst_t"><option value="add">Add Stock (Restock)</option><option value="remove">Remove (Damage/Loss)</option><option value="set">Set Exact Quantity</option></select></div><div class="fi"><label>Quantity</label><input type="number" id="rst_q" min="0"></div><div class="fi"><label>Note (optional)</label><input type="text" id="rst_n" placeholder="e.g. Received from supplier"></div></div></div><div class="mf"><button class="btn bs" onclick="closeOv('rstOv')">Cancel</button><button class="btn bp" onclick="applyRst()">Apply</button></div></div></div>
+
+<div class="ov" id="rcptOv"><div class="modal" style="max-width:380px"><div class="mh"><div class="mt2">🧾 Receipt</div><button class="mc" onclick="closeOv('rcptOv')">×</button></div><div class="mb"><div class="receipt" id="rcptBody"></div></div><div class="mf"><button class="btn bs" onclick="closeOv('rcptOv')">Close</button><button class="btn bp" onclick="printRcpt()">🖨 Print</button></div></div></div>
+
+<div class="ov" id="custOv"><div class="modal"><div class="mh"><div class="mt2" id="custMT">Add Customer</div><button class="mc" onclick="closeOv('custOv')">×</button></div><div class="mb"><div class="fg"><div class="fi"><label>Full Name *</label><input type="text" id="c_name"></div><div class="fi"><label>Phone</label><input type="text" id="c_phone"></div><div class="fi"><label>Email</label><input type="text" id="c_email"></div><div class="fi"><label>Birthday</label><input type="date" id="c_dob"></div><div class="fi s2"><label>Address</label><input type="text" id="c_addr"></div><div class="fi s2"><label>Notes</label><textarea id="c_notes" style="min-height:46px"></textarea></div></div></div><div class="mf"><button class="btn bs" onclick="closeOv('custOv')">Cancel</button><button class="btn bp" onclick="saveCust()">Save</button></div></div></div>
+
+<div class="ov" id="custDtlOv"><div class="modal mw"><div class="mh"><div class="mt2" id="custDtlTitle">Customer</div><button class="mc" onclick="closeOv('custDtlOv')">×</button></div><div class="mb" id="custDtlBody"></div></div></div>
+
+<div class="ov" id="ordOv"><div class="modal mw"><div class="mh"><div class="mt2" id="ordMT">New Supplier Order</div><button class="mc" onclick="closeOv('ordOv')">×</button></div><div class="mb"><div class="fg"><div class="fi"><label>Supplier *</label><input type="text" id="o_sup"></div><div class="fi"><label>Expected Delivery</label><input type="date" id="o_del"></div><div class="fi"><label>Status</label><select id="o_sts"><option value="draft">Draft</option><option value="pending">Pending</option><option value="ordered">Ordered</option></select></div><div class="fi"><label>Reference #</label><input type="text" id="o_ref"></div><div class="fi s2"><label>Notes</label><input type="text" id="o_nts"></div></div><div style="margin-top:15px"><div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px"><label style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3)">Order Lines</label><button class="btn btn-sm bg" onclick="addOLine()">+ Line</button></div><div id="oLines"></div><div style="text-align:right;margin-top:8px;font-family:'IBM Plex Mono',monospace;font-weight:600;font-size:13px" id="ordTot"></div></div></div><div class="mf"><button class="btn bs" onclick="closeOv('ordOv')">Cancel</button><button class="btn bp" onclick="saveOrder()">Save Order</button></div></div></div>
+
+<div class="ov" id="expOv"><div class="modal" style="max-width:410px"><div class="mh"><div class="mt2">Add Expense</div><button class="mc" onclick="closeOv('expOv')">×</button></div><div class="mb"><div class="fg fg1" style="gap:10px"><div class="fi"><label>Description *</label><input type="text" id="e_desc"></div><div class="fi"><label>Amount (₹) *</label><input type="number" id="e_amt" step="0.01" min="0"></div><div class="fi"><label>Category</label><select id="e_cat"><option>Utilities</option><option>Rent</option><option>Salaries</option><option>Supplies</option><option>Maintenance</option><option>Marketing</option><option>Transport</option><option>Other</option></select></div><div class="fi"><label>Date</label><input type="date" id="e_date"></div><div class="fi"><label>Payment Method</label><select id="e_pay"><option>Cash</option><option>Bank Transfer</option><option>Card</option><option>Cheque</option></select></div><div class="fi"><label>Notes</label><textarea id="e_notes" style="min-height:46px"></textarea></div></div></div><div class="mf"><button class="btn bs" onclick="closeOv('expOv')">Cancel</button><button class="btn bp" onclick="saveExp()">Save</button></div></div></div>
+
+<div class="ov" id="shiftOv"><div class="modal" style="max-width:360px"><div class="mh"><div class="mt2" id="shiftMT">Start Shift</div><button class="mc" onclick="closeOv('shiftOv')">×</button></div><div class="mb"><div class="fg fg1" style="gap:10px"><div class="fi"><label>Opening Cash Float (₹)</label><input type="number" id="sh_float" step="0.01" min="0"></div><div class="fi"><label>Notes</label><textarea id="sh_notes" style="min-height:46px"></textarea></div></div><div id="shiftSummary" style="margin-top:12px"></div></div><div class="mf"><button class="btn bs" onclick="closeOv('shiftOv')">Cancel</button><button class="btn bp" id="shiftBtn" onclick="toggleShift()">Start Shift</button></div></div></div>
+
+<div class="ov" id="userOv"><div class="modal" style="max-width:380px"><div class="mh"><div class="mt2" id="userMT">Add User</div><button class="mc" onclick="closeOv('userOv')">×</button></div><div class="mb"><div class="fg fg1" style="gap:10px"><div class="fi"><label>Full Name *</label><input type="text" id="u_name"></div><div class="fi"><label>Username *</label><input type="text" id="u_user"></div><div class="fi"><label>PIN *</label><input type="password" id="u_pin"></div><div class="fi"><label>Role</label><select id="u_role"><option value="cashier">Cashier — POS only</option><option value="staff">Staff — + Inventory</option><option value="manager">Manager — All except Admin</option><option value="admin">Admin — Full Access</option></select></div><div class="fi"><label>Color</label><select id="u_color"><option value="#d4500a">Orange</option><option value="#1952a0">Blue</option><option value="#1e7a45">Green</option><option value="#6030a0">Purple</option><option value="#b83232">Red</option><option value="#9a7000">Gold</option><option value="#0e7a6e">Teal</option></select></div></div></div><div class="mf"><button class="btn bs" onclick="closeOv('userOv')">Cancel</button><button class="btn bp" onclick="saveUser()">Save</button></div></div></div>
+
+<div class="ov" id="impOv"><div class="modal" style="max-width:420px"><div class="mh"><div class="mt2">Import Inventory CSV</div><button class="mc" onclick="closeOv('impOv')">×</button></div><div class="mb"><p style="font-size:12.5px;color:var(--ink3);margin-bottom:12px">Headers: <code style="background:var(--paper);padding:2px 5px;border-radius:4px;font-size:11px">name,sku,category,brand,price,cost,qty,unit,lowAt,expiry,barcode,supplier,notes</code></p><div class="fi"><label>CSV File</label><input type="file" id="csvFile" accept=".csv"></div></div><div class="mf"><button class="btn bs" onclick="closeOv('impOv')">Cancel</button><button class="btn bp" onclick="doImpCSV()">Import</button></div></div></div>
+
+<div id="toast"></div>
+
+<script>
+
+// ═══════════════════════════════════════════════════
+// STOREOS PRO — DATABASE LAYER (Supabase + localStorage fallback)
+// ═══════════════════════════════════════════════════
+
+// ─── CONFIG ───────────────────────────────────────
+let SUPABASE_URL = localStorage.getItem('sb_url') || '';
+let SUPABASE_KEY = localStorage.getItem('sb_key') || '';
+let DB_MODE = localStorage.getItem('db_mode') || 'local'; // 'supabase' | 'local'
+let dbReady = false;
+
+// ─── SUPABASE CLIENT ──────────────────────────────
+const SB = {
+  headers: () => ({
+    'Content-Type': 'application/json',
+    'apikey': SUPABASE_KEY,
+    'Authorization': 'Bearer ' + SUPABASE_KEY,
+    'Prefer': 'return=representation'
+  }),
+
+  async query(table, method = 'GET', body = null, params = '') {
+    if (!SUPABASE_URL || !SUPABASE_KEY) throw new Error('Supabase not configured');
+    const url = `${SUPABASE_URL}/rest/v1/${table}${params}`;
+    const opts = { method, headers: SB.headers() };
+    if (body) opts.body = JSON.stringify(body);
+    const res = await fetch(url, opts);
+    if (!res.ok) {
+      const err = await res.text();
+      throw new Error(`DB error ${res.status}: ${err}`);
+    }
+    const text = await res.text();
+    return text ? JSON.parse(text) : [];
+  },
+
+  async get(table, params = '') { return SB.query(table, 'GET', null, params); },
+  async insert(table, data)     { return SB.query(table, 'POST', Array.isArray(data) ? data : [data]); },
+  async update(table, id, data) { return SB.query(table, 'PATCH', data, `?id=eq.${id}`); },
+  async delete(table, id)       { return SB.query(table, 'DELETE', null, `?id=eq.${id}`); },
+  async upsert(table, data)     { return SB.query(table, 'POST', Array.isArray(data) ? data : [data], ''); },
+};
+
+// ─── UNIFIED DATA ACCESS ──────────────────────────
+const DB = {
+  // Test connection
+  async testConnection() {
+    try {
+      await SB.get('inventory', '?limit=1');
+      return true;
+    } catch (e) {
+      return false;
+    }
+  },
+
+  // Initialize tables via SQL (run once)
+  getSetupSQL() {
+    return `
+-- Run this SQL in your Supabase SQL Editor to set up StoreOS Pro
+
+-- Enable UUID extension
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
+
+-- Inventory
+CREATE TABLE IF NOT EXISTS inventory (
+  id TEXT PRIMARY KEY,
+  sku TEXT,
+  name TEXT NOT NULL,
+  category TEXT,
+  brand TEXT,
+  price NUMERIC(10,2) DEFAULT 0,
+  cost NUMERIC(10,2) DEFAULT 0,
+  qty INTEGER DEFAULT 0,
+  "lowAt" INTEGER DEFAULT 5,
+  unit TEXT DEFAULT 'pcs',
+  expiry TEXT,
+  barcode TEXT,
+  supplier TEXT,
+  loc TEXT,
+  notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Sales
+CREATE TABLE IF NOT EXISTS sales (
+  id TEXT PRIMARY KEY,
+  date TEXT,
+  time TEXT,
+  items JSONB,
+  sub NUMERIC(10,2),
+  disc NUMERIC(5,2),
+  da NUMERIC(10,2),
+  tax NUMERIC(5,2),
+  ta NUMERIC(10,2),
+  total NUMERIC(10,2),
+  profit NUMERIC(10,2),
+  payment TEXT,
+  cashier TEXT,
+  "custId" TEXT,
+  "shiftId" TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Customers
+CREATE TABLE IF NOT EXISTS customers (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  phone TEXT,
+  email TEXT,
+  dob TEXT,
+  addr TEXT,
+  notes TEXT,
+  points INTEGER DEFAULT 0,
+  spent NUMERIC(10,2) DEFAULT 0,
+  visits INTEGER DEFAULT 0,
+  joined TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Orders
+CREATE TABLE IF NOT EXISTS orders (
+  id TEXT PRIMARY KEY,
+  supplier TEXT NOT NULL,
+  delivery TEXT,
+  status TEXT DEFAULT 'draft',
+  ref TEXT,
+  notes TEXT,
+  items JSONB,
+  "createdAt" TEXT,
+  "createdBy" TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Expenses
+CREATE TABLE IF NOT EXISTS expenses (
+  id TEXT PRIMARY KEY,
+  desc TEXT NOT NULL,
+  amt NUMERIC(10,2),
+  category TEXT,
+  date TEXT,
+  pay TEXT,
+  notes TEXT,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Shifts
+CREATE TABLE IF NOT EXISTS shifts (
+  id TEXT PRIMARY KEY,
+  cashier TEXT,
+  "startTime" TEXT,
+  "startTs" TEXT,
+  "endTime" TEXT,
+  "endTs" TEXT,
+  "openFloat" NUMERIC(10,2),
+  notes TEXT,
+  sales INTEGER,
+  revenue NUMERIC(10,2),
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Users (store in Supabase, passwords hashed client-side)
+CREATE TABLE IF NOT EXISTS store_users (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  username TEXT UNIQUE NOT NULL,
+  pin TEXT NOT NULL,
+  role TEXT DEFAULT 'cashier',
+  color TEXT DEFAULT '#d4500a',
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Config
+CREATE TABLE IF NOT EXISTS store_config (
+  key TEXT PRIMARY KEY,
+  value TEXT,
+  updated_at TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- Row Level Security (optional but recommended)
+ALTER TABLE inventory    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE sales        ENABLE ROW LEVEL SECURITY;
+ALTER TABLE customers    ENABLE ROW LEVEL SECURITY;
+ALTER TABLE orders       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE expenses     ENABLE ROW LEVEL SECURITY;
+ALTER TABLE shifts       ENABLE ROW LEVEL SECURITY;
+ALTER TABLE store_users  ENABLE ROW LEVEL SECURITY;
+ALTER TABLE store_config ENABLE ROW LEVEL SECURITY;
+
+-- Allow all operations with anon key (adjust for production)
+CREATE POLICY "allow_all_inventory"    ON inventory    FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_sales"        ON sales        FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_customers"    ON customers    FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_orders"       ON orders       FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_expenses"     ON expenses     FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_shifts"       ON shifts       FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_users"        ON store_users  FOR ALL USING (true) WITH CHECK (true);
+CREATE POLICY "allow_all_config"       ON store_config FOR ALL USING (true) WITH CHECK (true);
+
+-- Done! ✅
+`;
+  },
+
+  // ── INVENTORY ──────────────────────────────────
+  async getInventory() {
+    if (DB_MODE === 'supabase') {
+      const rows = await SB.get('inventory', '?order=name.asc');
+      return rows;
+    }
+    return LS.get('inv') || [];
+  },
+  async saveInventoryItem(item) {
+    if (DB_MODE === 'supabase') {
+      const existing = await SB.get('inventory', `?id=eq.${item.id}`);
+      if (existing.length) await SB.update('inventory', item.id, item);
+      else await SB.insert('inventory', item);
+      return;
+    }
+    const arr = LS.get('inv') || [];
+    const idx = arr.findIndex(x => x.id === item.id);
+    if (idx >= 0) arr[idx] = item; else arr.push(item);
+    LS.set('inv', arr);
+  },
+  async deleteInventoryItem(id) {
+    if (DB_MODE === 'supabase') { await SB.delete('inventory', id); return; }
+    LS.set('inv', (LS.get('inv')||[]).filter(x => x.id !== id));
+  },
+  async updateInventoryQty(id, qty) {
+    if (DB_MODE === 'supabase') { await SB.update('inventory', id, { qty }); return; }
+    const arr = LS.get('inv') || [];
+    const item = arr.find(x => x.id === id);
+    if (item) item.qty = qty;
+    LS.set('inv', arr);
+  },
+  async bulkUpdateInventory(items) {
+    if (DB_MODE === 'supabase') {
+      for (const item of items) {
+        await SB.update('inventory', item.id, { qty: item.qty });
+      }
+      return;
+    }
+    const arr = LS.get('inv') || [];
+    items.forEach(upd => { const i = arr.find(x => x.id === upd.id); if (i) i.qty = upd.qty; });
+    LS.set('inv', arr);
+  },
+
+  // ── SALES ──────────────────────────────────────
+  async getSales() {
+    if (DB_MODE === 'supabase') {
+      return await SB.get('sales', '?order=created_at.desc');
+    }
+    return LS.get('sal') || [];
+  },
+  async saveSale(sale) {
+    if (DB_MODE === 'supabase') { await SB.insert('sales', sale); return; }
+    const arr = LS.get('sal') || [];
+    arr.push(sale);
+    LS.set('sal', arr);
+  },
+
+  // ── CUSTOMERS ──────────────────────────────────
+  async getCustomers() {
+    if (DB_MODE === 'supabase') {
+      return await SB.get('customers', '?order=name.asc');
+    }
+    return LS.get('cst') || [];
+  },
+  async saveCustomer(cust) {
+    if (DB_MODE === 'supabase') {
+      const existing = await SB.get('customers', `?id=eq.${cust.id}`);
+      if (existing.length) await SB.update('customers', cust.id, cust);
+      else await SB.insert('customers', cust);
+      return;
+    }
+    const arr = LS.get('cst') || [];
+    const idx = arr.findIndex(x => x.id === cust.id);
+    if (idx >= 0) arr[idx] = cust; else arr.push(cust);
+    LS.set('cst', arr);
+  },
+  async deleteCustomer(id) {
+    if (DB_MODE === 'supabase') { await SB.delete('customers', id); return; }
+    LS.set('cst', (LS.get('cst')||[]).filter(x => x.id !== id));
+  },
+  async updateCustomerPoints(id, points, spent, visits) {
+    if (DB_MODE === 'supabase') {
+      await SB.update('customers', id, { points, spent, visits });
+      return;
+    }
+    const arr = LS.get('cst') || [];
+    const c = arr.find(x => x.id === id);
+    if (c) { c.points = points; c.spent = spent; c.visits = visits; }
+    LS.set('cst', arr);
+  },
+
+  // ── ORDERS ─────────────────────────────────────
+  async getOrders() {
+    if (DB_MODE === 'supabase') {
+      return await SB.get('orders', '?order=created_at.desc');
+    }
+    return LS.get('ord') || [];
+  },
+  async saveOrder(order) {
+    if (DB_MODE === 'supabase') {
+      const existing = await SB.get('orders', `?id=eq.${order.id}`);
+      if (existing.length) await SB.update('orders', order.id, order);
+      else await SB.insert('orders', order);
+      return;
+    }
+    const arr = LS.get('ord') || [];
+    const idx = arr.findIndex(x => x.id === order.id);
+    if (idx >= 0) arr[idx] = order; else arr.push(order);
+    LS.set('ord', arr);
+  },
+  async updateOrderStatus(id, status) {
+    if (DB_MODE === 'supabase') { await SB.update('orders', id, { status }); return; }
+    const arr = LS.get('ord') || [];
+    const o = arr.find(x => x.id === id);
+    if (o) o.status = status;
+    LS.set('ord', arr);
+  },
+
+  // ── EXPENSES ───────────────────────────────────
+  async getExpenses() {
+    if (DB_MODE === 'supabase') {
+      return await SB.get('expenses', '?order=created_at.desc');
+    }
+    return LS.get('exp') || [];
+  },
+  async saveExpense(exp) {
+    if (DB_MODE === 'supabase') { await SB.insert('expenses', exp); return; }
+    const arr = LS.get('exp') || [];
+    arr.push(exp);
+    LS.set('exp', arr);
+  },
+  async deleteExpense(id) {
+    if (DB_MODE === 'supabase') { await SB.delete('expenses', id); return; }
+    LS.set('exp', (LS.get('exp')||[]).filter(x => x.id !== id));
+  },
+
+  // ── SHIFTS ─────────────────────────────────────
+  async getShifts() {
+    if (DB_MODE === 'supabase') {
+      return await SB.get('shifts', '?order=created_at.desc');
+    }
+    return LS.get('shf') || [];
+  },
+  async saveShift(shift) {
+    if (DB_MODE === 'supabase') {
+      const existing = await SB.get('shifts', `?id=eq.${shift.id}`);
+      if (existing.length) await SB.update('shifts', shift.id, shift);
+      else await SB.insert('shifts', shift);
+      return;
+    }
+    const arr = LS.get('shf') || [];
+    const idx = arr.findIndex(x => x.id === shift.id);
+    if (idx >= 0) arr[idx] = shift; else arr.push(shift);
+    LS.set('shf', arr);
+  },
+
+  // ── USERS ──────────────────────────────────────
+  async getUsers() {
+    if (DB_MODE === 'supabase') {
+      return await SB.get('store_users', '?order=name.asc');
+    }
+    return LS.get('usr') || [];
+  },
+  async saveUser(user) {
+    if (DB_MODE === 'supabase') {
+      const existing = await SB.get('store_users', `?id=eq.${user.id}`);
+      if (existing.length) await SB.update('store_users', user.id, user);
+      else await SB.insert('store_users', user);
+      return;
+    }
+    const arr = LS.get('usr') || [];
+    const idx = arr.findIndex(x => x.id === user.id);
+    if (idx >= 0) arr[idx] = user; else arr.push(user);
+    LS.set('usr', arr);
+  },
+  async deleteUser(id) {
+    if (DB_MODE === 'supabase') { await SB.delete('store_users', id); return; }
+    LS.set('usr', (LS.get('usr')||[]).filter(x => x.id !== id));
+  },
+
+  // ── CONFIG ─────────────────────────────────────
+  async getConfig() {
+    if (DB_MODE === 'supabase') {
+      try {
+        const rows = await SB.get('store_config', '');
+        const result = {};
+        rows.forEach(r => {
+          try { result[r.key] = JSON.parse(r.value); }
+          catch { result[r.key] = r.value; }
+        });
+        return Object.keys(result).length ? result : null;
+      } catch { return null; }
+    }
+    return LS.get('cfg');
+  },
+  async saveConfig(cfg) {
+    if (DB_MODE === 'supabase') {
+      for (const [key, value] of Object.entries(cfg)) {
+        const existing = await SB.get('store_config', `?key=eq.${key}`);
+        const row = { key, value: JSON.stringify(value), updated_at: new Date().toISOString() };
+        if (existing.length) await SB.update('store_config', key, row);
+        else await SB.insert('store_config', { ...row, key });
+      }
+      return;
+    }
+    LS.set('cfg', cfg);
+  },
+};
+
+// ─── SETUP SCREEN ─────────────────────────────────
+function showSetupScreen() {
+  document.getElementById('setupScreen').classList.remove('hidden');
+  document.getElementById('loginScreen').classList.add('hidden');
+  // Pre-fill if already set
+  if (SUPABASE_URL) document.getElementById('sb_url').value = SUPABASE_URL;
+  if (SUPABASE_KEY) document.getElementById('sb_key').value = SUPABASE_KEY;
+  updateModeUI();
+}
+
+function updateModeUI() {
+  const mode = document.querySelector('input[name="dbmode"]:checked')?.value || DB_MODE;
+  document.getElementById('supabaseFields').classList.toggle('hidden', mode === 'local');
+}
+
+async function saveDBConfig() {
+  const mode = document.querySelector('input[name="dbmode"]:checked')?.value || 'local';
+  DB_MODE = mode;
+  localStorage.setItem('db_mode', mode);
+
+  if (mode === 'supabase') {
+    SUPABASE_URL = document.getElementById('sb_url').value.trim().replace(/\/$/, '');
+    SUPABASE_KEY = document.getElementById('sb_key').value.trim();
+    if (!SUPABASE_URL || !SUPABASE_KEY) {
+      toast('Please enter both Supabase URL and API Key', 'err');
+      return;
+    }
+    localStorage.setItem('sb_url', SUPABASE_URL);
+    localStorage.setItem('sb_key', SUPABASE_KEY);
+    document.getElementById('setupStatus').textContent = '⏳ Testing connection…';
+    const ok = await DB.testConnection();
+    if (!ok) {
+      document.getElementById('setupStatus').innerHTML = '❌ Connection failed. Check your URL and API key, and make sure the tables are created.';
+      return;
+    }
+    document.getElementById('setupStatus').innerHTML = '✅ Connected to Supabase!';
+    setTimeout(() => { document.getElementById('setupScreen').classList.add('hidden'); initApp(); }, 800);
+  } else {
+    document.getElementById('setupScreen').classList.add('hidden');
+    initApp();
+  }
+}
+
+function showSQL() {
+  const sql = DB.getSetupSQL();
+  const w = window.open('', '_blank', 'width=800,height:700');
+  if (!w) { toast('Please allow popups to view the SQL', 'err'); return; }
+  w.document.write(`<html><head><title>StoreOS Setup SQL</title><style>body{font-family:monospace;padding:20px;background:#0f0f1a;color:#e0e0e0}pre{white-space:pre-wrap;font-size:13px;line-height:1.6}h2{color:#d4500a}button{background:#d4500a;color:#fff;border:none;padding:8px 16px;border-radius:6px;cursor:pointer;font-size:14px;margin-bottom:16px}</style></head><body><h2>StoreOS Pro — Supabase Setup SQL</h2><button onclick="navigator.clipboard.writeText(document.getElementById('sql').textContent);this.textContent='✅ Copied!'">📋 Copy All</button><pre id="sql">${sql}</pre></body></html>`);
+}
+
+// ─── INIT APPLICATION ─────────────────────────────
+async function initApp() {
+  document.getElementById('loadingOverlay').classList.remove('hidden');
+  document.getElementById('loginScreen').classList.add('hidden');
+
+  try {
+    // Load all data from DB (Supabase or localStorage)
+    const [dbInv, dbSales, dbOrders, dbUsers, dbCusts, dbExps, dbShifts, dbCfg] = await Promise.all([
+      DB.getInventory(),
+      DB.getSales(),
+      DB.getOrders(),
+      DB.getUsers(),
+      DB.getCustomers(),
+      DB.getExpenses(),
+      DB.getShifts(),
+      DB.getConfig(),
+    ]);
+
+    inv    = dbInv    || [];
+    sales  = dbSales  || [];
+    orders = dbOrders || [];
+    users  = dbUsers  || [];
+    custs  = dbCusts  || [];
+    exps   = dbExps   || [];
+    shifts = dbShifts || [];
+    if (dbCfg) cfg = { ...cfg, ...dbCfg };
+
+    // Seed demo data if empty (first run)
+    if (!inv.length)   await seedDemoData();
+    if (!users.length) await seedDemoUsers();
+
+    // Reload after seeding
+    if (DB_MODE === 'supabase') {
+      inv   = await DB.getInventory();
+      users = await DB.getUsers();
+      custs = await DB.getCustomers();
+    }
+
+  } catch (e) {
+    console.error('Init error:', e);
+    toast('DB load error — check connection', 'err');
+    // Fall back gracefully
+    inv   = LS.get('inv')  || [];
+    sales = LS.get('sal')  || [];
+    users = LS.get('usr')  || [];
+    custs = LS.get('cst')  || [];
+    exps  = LS.get('exp')  || [];
+    orders= LS.get('ord')  || [];
+  }
+
+  document.getElementById('loadingOverlay').classList.add('hidden');
+  document.getElementById('loginScreen').classList.remove('hidden');
+  renderChips();
+  updBadge();
+}
+
+// ─── SEED DEMO DATA ───────────────────────────────
+async function seedDemoData() {
+  const items = [
+    {id:uid(),sku:'GR001',name:'Jasmine Rice 5kg',category:'Grocery',brand:'Golden Phoenix',price:12.99,cost:8.50,qty:42,lowAt:10,unit:'bag',expiry:'2026-12-01',barcode:'1234567890',supplier:'Sunrise Trading',loc:'Aisle 1-A',notes:''},
+    {id:uid(),sku:'BV002',name:'Mineral Water 1.5L',category:'Beverages',brand:'Aqua Pure',price:1.49,cost:0.75,qty:3,lowAt:12,unit:'pcs',expiry:'2027-06-01',barcode:'2345678901',supplier:'H2O Distributors',loc:'Aisle 2-C',notes:''},
+    {id:uid(),sku:'SN003',name:'Potato Chips Original',category:'Snacks',brand:'Crunch Co',price:2.99,cost:1.40,qty:0,lowAt:8,unit:'pack',expiry:'2026-09-15',barcode:'3456789012',supplier:'Snack World',loc:'Aisle 4-B',notes:''},
+    {id:uid(),sku:'DY004',name:'Full Cream Milk 1L',category:'Dairy',brand:'FarmFresh',price:2.29,cost:1.20,qty:25,lowAt:10,unit:'pcs',expiry:'2026-07-20',barcode:'4567890123',supplier:'Dairy Direct',loc:'Fridge 1',notes:''},
+    {id:uid(),sku:'GR005',name:'Cooking Oil 2L',category:'Grocery',brand:'Sunflower',price:6.49,cost:4.00,qty:18,lowAt:6,unit:'pcs',expiry:'2027-01-01',barcode:'5678901234',supplier:'Oil Corp',loc:'Aisle 1-C',notes:''},
+    {id:uid(),sku:'BV006',name:'Orange Juice 1L',category:'Beverages',brand:'Tropico',price:3.49,cost:2.00,qty:7,lowAt:8,unit:'pcs',expiry:'2026-08-10',barcode:'6789012345',supplier:'Fresh Juice Co',loc:'Fridge 2',notes:''},
+    {id:uid(),sku:'HH007',name:'Dish Soap 500ml',category:'Household',brand:'CleanPlus',price:2.99,cost:1.50,qty:30,lowAt:5,unit:'pcs',expiry:'',barcode:'7890123456',supplier:'Clean Co',loc:'Aisle 5-A',notes:''},
+    {id:uid(),sku:'SN008',name:'Dark Chocolate Bar',category:'Snacks',brand:'Choco Dreams',price:1.99,cost:0.90,qty:14,lowAt:10,unit:'pcs',expiry:'2026-11-30',barcode:'8901234567',supplier:'Choco Distributors',loc:'Aisle 4-A',notes:''},
+    {id:uid(),sku:'PC009',name:'Shampoo 400ml',category:'Personal Care',brand:'LuxHair',price:5.99,cost:3.20,qty:4,lowAt:6,unit:'pcs',expiry:'',barcode:'9012345678',supplier:'Beauty Dist.',loc:'Aisle 6-B',notes:''},
+    {id:uid(),sku:'BK010',name:'Sourdough Bread',category:'Bakery',brand:'Daily Bake',price:4.49,cost:2.10,qty:8,lowAt:4,unit:'pcs',expiry:'2026-06-30',barcode:'0123456789',supplier:'Baker Direct',loc:'Bakery Shelf',notes:''},
+    {id:uid(),sku:'PR011',name:'Fresh Tomatoes 1kg',category:'Produce',brand:'',price:2.49,cost:1.30,qty:20,lowAt:8,unit:'kg',expiry:'2026-07-05',barcode:'1122334455',supplier:'Farm Direct',loc:'Produce Section',notes:''},
+    {id:uid(),sku:'EL012',name:'AA Batteries 8pk',category:'Electronics',brand:'PowerCell',price:7.99,cost:4.20,qty:15,lowAt:5,unit:'pack',expiry:'',barcode:'2233445566',supplier:'Battery World',loc:'Aisle 7-A',notes:''},
+  ];
+  for (const item of items) { await DB.saveInventoryItem(item); }
+  inv = items;
+
+  const demoCustomers = [
+    {id:uid(),name:'Alice Chen',phone:'+1 555 0101',email:'alice@example.com',dob:'1985-04-12',addr:'22 Oak Street',points:1240,spent:186.50,visits:14,joined:tod(),notes:'Regular customer'},
+    {id:uid(),name:'Robert Kim',phone:'+1 555 0202',email:'',dob:'',addr:'',points:380,spent:62.40,visits:5,joined:tod(),notes:''},
+    {id:uid(),name:'Maria Santos',phone:'+1 555 0303',email:'maria@example.com',dob:'1978-03-15',addr:'55 Pine Ave',points:6200,spent:830.00,visits:42,joined:tod(),notes:'Platinum member'},
+  ];
+  for (const c of demoCustomers) { await DB.saveCustomer(c); }
+  custs = demoCustomers;
+
+  const demoExps = [
+    {id:uid(),desc:'June Electricity',amt:120.00,category:'Utilities',date:tod(),pay:'Bank Transfer',notes:''},
+    {id:uid(),desc:'Monthly Rent',amt:800.00,category:'Rent',date:tod(),pay:'Bank Transfer',notes:'June 2026'},
+  ];
+  for (const e of demoExps) { await DB.saveExpense(e); }
+  exps = demoExps;
+
+  const demoOrder = {id:uid(),supplier:'Sunrise Trading',delivery:'2026-07-05',status:'pending',ref:'PO-001',notes:'Urgent restock',items:[{invId:items[0].id,qty:50,cost:8.20,note:'Regular order'}],createdAt:tod(),createdBy:'Admin'};
+  await DB.saveOrder(demoOrder);
+  orders = [demoOrder];
+}
+
+async function seedDemoUsers() {
+  const demoUsers = [
+    {id:uid(),name:'Admin',username:'admin',pin:'1234',role:'admin',color:'#d4500a'},
+    {id:uid(),name:'Jane Manager',username:'jane',pin:'5678',role:'manager',color:'#1952a0'},
+    {id:uid(),name:'Bob Cashier',username:'bob',pin:'0000',role:'cashier',color:'#1e7a45'},
+  ];
+  for (const u of demoUsers) { await DB.saveUser(u); }
+  users = demoUsers;
+}
+
+// ─── OVERRIDE SAVE FUNCTIONS ──────────────────────
+// These replace the localStorage-only functions in storeos.js
+
+async function saveItemToDB(item) {
+  await DB.saveInventoryItem(item);
+  inv = await DB.getInventory();
+}
+
+async function deleteItemFromDB(id) {
+  await DB.deleteInventoryItem(id);
+  inv = inv.filter(x => x.id !== id);
+}
+
+async function saveSaleToDB(sale) {
+  await DB.saveSale(sale);
+  // Also update stock in DB
+  const stockUpdates = sale.items.map(c => ({
+    id: c.id,
+    qty: (inv.find(x => x.id === c.id)?.qty ?? 0)
+  }));
+  await DB.bulkUpdateInventory(stockUpdates);
+  // Update customer
+  if (sale.custId) {
+    const cust = custs.find(x => x.id === sale.custId);
+    if (cust) await DB.updateCustomerPoints(cust.id, cust.points, cust.spent, cust.visits);
+  }
+}
+
+async function saveCustomerToDB(cust) {
+  await DB.saveCustomer(cust);
+  custs = await DB.getCustomers();
+}
+
+async function deleteCustomerFromDB(id) {
+  await DB.deleteCustomer(id);
+  custs = custs.filter(x => x.id !== id);
+}
+
+async function saveOrderToDB(order) {
+  await DB.saveOrder(order);
+  orders = await DB.getOrders();
+}
+
+async function updateOrderStatusInDB(id, status) {
+  await DB.updateOrderStatus(id, status);
+  const o = orders.find(x => x.id === id);
+  if (o) o.status = status;
+}
+
+async function receiveOrderInDB(order) {
+  // Update each inventory item's qty
+  for (const l of (order.items || [])) {
+    const item = inv.find(x => x.id === l.invId);
+    if (item) {
+      item.qty += l.qty;
+      await DB.updateInventoryQty(item.id, item.qty);
+    }
+  }
+  await DB.updateOrderStatus(order.id, 'received');
+  const o = orders.find(x => x.id === order.id);
+  if (o) o.status = 'received';
+}
+
+async function saveExpenseToDB(exp) {
+  await DB.saveExpense(exp);
+  exps = await DB.getExpenses();
+}
+
+async function deleteExpenseFromDB(id) {
+  await DB.deleteExpense(id);
+  exps = exps.filter(x => x.id !== id);
+}
+
+async function saveUserToDB(user) {
+  await DB.saveUser(user);
+  users = await DB.getUsers();
+}
+
+async function deleteUserFromDB(id) {
+  await DB.deleteUser(id);
+  users = users.filter(x => x.id !== id);
+}
+
+async function saveShiftToDB(shift) {
+  await DB.saveShift(shift);
+}
+
+async function saveConfigToDB(cfgData) {
+  await DB.saveConfig(cfgData);
+  cfg = { ...cfg, ...cfgData };
+}
+
+async function refreshAllData() {
+  try {
+    const [dbInv, dbSales, dbOrders, dbCusts, dbExps] = await Promise.all([
+      DB.getInventory(), DB.getSales(), DB.getOrders(), DB.getCustomers(), DB.getExpenses()
+    ]);
+    inv = dbInv; sales = dbSales; orders = dbOrders; custs = dbCusts; exps = dbExps;
+  } catch (e) {
+    console.error('Refresh error:', e);
+  }
+}
+
+// Show DB connection status in topbar
+function updateDBStatus() {
+  const el = document.getElementById('dbStatus');
+  if (!el) return;
+  if (DB_MODE === 'supabase') {
+    el.innerHTML = `<span style="color:#b8ddc8;font-size:11px">🔵 Supabase</span>`;
+    el.title = `Connected to: ${SUPABASE_URL}`;
+  } else {
+    el.innerHTML = `<span style="color:#e8d48a;font-size:11px">🟡 Local</span>`;
+    el.title = 'Using local browser storage — data not synced across devices';
+  }
+}
+
+
+
+// ═══════════════════════════════════════════════════
+// STOREOS PRO — COMPLETE JAVASCRIPT
+// ═══════════════════════════════════════════════════
+
+const LS = {
+  get: k => { try { return JSON.parse(localStorage.getItem('sos_' + k) || 'null'); } catch { return null; } },
+  set: (k, v) => localStorage.setItem('sos_' + k, JSON.stringify(v))
+};
+
+let inv      = LS.get('inv')    || [];
+let sales    = LS.get('sal')    || [];
+let orders   = LS.get('ord')    || [];
+let users    = LS.get('usr')    || [];
+let custs    = LS.get('cst')    || [];
+let exps     = LS.get('exp')    || [];
+let shifts   = LS.get('shf')    || [];
+let cfg      = LS.get('cfg')    || { name:'StoreOS General Store', addr:'123 Main Street', phone:'', footer:'Thank you for shopping with us! 🙏', ptsPerDollar:10, silverPts:500, goldPts:1500, platPts:5000, redeemRate:100 };
+let activeShift = LS.get('ashf') || null;
+
+let me = null, cart = [], held = [], scanStream = null;
+let editItemId = null, editCustId = null, editOrdId = null, editUserId = null, rstId = null, olCount = 0;
+let iSort = 'name', iDir = 1;
+
+const uid  = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const tod  = () => new Date().toISOString().slice(0, 10);
+const fm   = n  => '₹' + (+n || 0).toFixed(2);
+const save = () => {
+  LS.set('inv', inv); LS.set('sal', sales); LS.set('ord', orders);
+  LS.set('usr', users); LS.set('cst', custs); LS.set('exp', exps);
+  LS.set('shf', shifts); LS.set('cfg', cfg); LS.set('ashf', activeShift);
+};
+
+// ─── SEED DEMO DATA (handled by db_layer.js seedDemoData()) ───
+if (!inv.length) {
+  inv = [
+    {id:uid(),sku:'GR001',name:'Jasmine Rice 5kg',category:'Grocery',brand:'Golden Phoenix',price:12.99,cost:8.50,qty:42,lowAt:10,unit:'bag',expiry:'2026-12-01',barcode:'1234567890',supplier:'Sunrise Trading',loc:'Aisle 1-A',notes:''},
+    {id:uid(),sku:'BV002',name:'Mineral Water 1.5L',category:'Beverages',brand:'Aqua Pure',price:1.49,cost:0.75,qty:3,lowAt:12,unit:'pcs',expiry:'2027-06-01',barcode:'2345678901',supplier:'H2O Distributors',loc:'Aisle 2-C',notes:''},
+    {id:uid(),sku:'SN003',name:'Potato Chips Original',category:'Snacks',brand:'Crunch Co',price:2.99,cost:1.40,qty:0,lowAt:8,unit:'pack',expiry:'2026-09-15',barcode:'3456789012',supplier:'Snack World',loc:'Aisle 4-B',notes:''},
+    {id:uid(),sku:'DY004',name:'Full Cream Milk 1L',category:'Dairy',brand:'FarmFresh',price:2.29,cost:1.20,qty:25,lowAt:10,unit:'pcs',expiry:'2026-07-20',barcode:'4567890123',supplier:'Dairy Direct',loc:'Fridge 1',notes:''},
+    {id:uid(),sku:'GR005',name:'Cooking Oil 2L',category:'Grocery',brand:'Sunflower',price:6.49,cost:4.00,qty:18,lowAt:6,unit:'pcs',expiry:'2027-01-01',barcode:'5678901234',supplier:'Oil Corp',loc:'Aisle 1-C',notes:''},
+    {id:uid(),sku:'BV006',name:'Orange Juice 1L',category:'Beverages',brand:'Tropico',price:3.49,cost:2.00,qty:7,lowAt:8,unit:'pcs',expiry:'2026-08-10',barcode:'6789012345',supplier:'Fresh Juice Co',loc:'Fridge 2',notes:''},
+    {id:uid(),sku:'HH007',name:'Dish Soap 500ml',category:'Household',brand:'CleanPlus',price:2.99,cost:1.50,qty:30,lowAt:5,unit:'pcs',expiry:'',barcode:'7890123456',supplier:'Clean Co',loc:'Aisle 5-A',notes:''},
+    {id:uid(),sku:'SN008',name:'Dark Chocolate Bar',category:'Snacks',brand:'Choco Dreams',price:1.99,cost:0.90,qty:14,lowAt:10,unit:'pcs',expiry:'2026-11-30',barcode:'8901234567',supplier:'Choco Distributors',loc:'Aisle 4-A',notes:''},
+    {id:uid(),sku:'PC009',name:'Shampoo 400ml',category:'Personal Care',brand:'LuxHair',price:5.99,cost:3.20,qty:4,lowAt:6,unit:'pcs',expiry:'',barcode:'9012345678',supplier:'Beauty Dist.',loc:'Aisle 6-B',notes:''},
+    {id:uid(),sku:'BK010',name:'Sourdough Bread',category:'Bakery',brand:'Daily Bake',price:4.49,cost:2.10,qty:8,lowAt:4,unit:'pcs',expiry:'2026-06-28',barcode:'0123456789',supplier:'Baker Direct',loc:'Bakery Shelf',notes:''},
+    {id:uid(),sku:'PR011',name:'Fresh Tomatoes 1kg',category:'Produce',brand:'',price:2.49,cost:1.30,qty:20,lowAt:8,unit:'kg',expiry:'2026-07-05',barcode:'1122334455',supplier:'Farm Direct',loc:'Produce Section',notes:''},
+    {id:uid(),sku:'EL012',name:'AA Batteries 8pk',category:'Electronics',brand:'PowerCell',price:7.99,cost:4.20,qty:15,lowAt:5,unit:'pack',expiry:'',barcode:'2233445566',supplier:'Battery World',loc:'Aisle 7-A',notes:''},
+  ];
+}
+if (!users.length) {
+  users = [
+    {id:uid(),name:'Admin',username:'admin',pin:'1234',role:'admin',color:'#d4500a'},
+    {id:uid(),name:'Jane Manager',username:'jane',pin:'5678',role:'manager',color:'#1952a0'},
+    {id:uid(),name:'Bob Cashier',username:'bob',pin:'0000',role:'cashier',color:'#1e7a45'},
+  ];
+}
+if (!custs.length) {
+  custs = [
+    {id:uid(),name:'Alice Chen',phone:'+1 555 0101',email:'alice@example.com',dob:'1985-04-12',addr:'22 Oak Street',points:1240,spent:186.50,visits:14,joined:tod(),notes:'Regular customer, prefers organic'},
+    {id:uid(),name:'Robert Kim',phone:'+1 555 0202',email:'rkim@example.com',dob:'1990-09-03',addr:'',points:380,spent:62.40,visits:5,joined:tod(),notes:''},
+    {id:uid(),name:'Maria Santos',phone:'+1 555 0303',email:'',dob:'',addr:'55 Pine Ave',points:6200,spent:830.00,visits:42,joined:tod(),notes:'Platinum member, weekly shopper'},
+  ];
+}
+if (!exps.length) {
+  exps = [
+    {id:uid(),desc:'June Electricity',amt:120.00,category:'Utilities',date:tod(),pay:'Bank Transfer',notes:''},
+    {id:uid(),desc:'Monthly Rent',amt:800.00,category:'Rent',date:tod(),pay:'Bank Transfer',notes:'June 2026'},
+    {id:uid(),desc:'Cleaning supplies',amt:45.00,category:'Supplies',date:tod(),pay:'Cash',notes:''},
+  ];
+}
+if (!orders.length) {
+  orders = [
+    {id:uid(),supplier:'Sunrise Trading',delivery:'2026-07-05',status:'pending',ref:'PO-001',notes:'Urgent restock needed',items:[{invId:inv[0].id,qty:50,cost:8.20,note:'Regular order'},{invId:inv[4].id,qty:24,cost:3.90,note:''}],createdAt:tod(),createdBy:'Admin'},
+  ];
+}
+save();
+
+// ═══════════════════════════════════════════════════
+// ROLES & AUTH
+// ═══════════════════════════════════════════════════
+const RTABS = {
+  cashier:  ['dashboard','pos','scanner','alerts'],
+  staff:    ['dashboard','pos','inventory','scanner','qr','alerts'],
+  manager:  ['dashboard','pos','inventory','customers','orders','expenses','scanner','qr','alerts','reports'],
+  admin:    ['dashboard','pos','inventory','customers','orders','expenses','scanner','qr','alerts','reports','users','settings'],
+};
+
+function renderChips() {
+  document.getElementById('loginChips').innerHTML = users.map(u =>
+    `<div class="chip" onclick="document.getElementById('lUser').value='${u.username}';document.getElementById('lPin').focus()">${u.name}</div>`
+  ).join('');
+}
+
+function doLogin() {
+  const u = document.getElementById('lUser').value.trim().toLowerCase();
+  const p = document.getElementById('lPin').value;
+  const found = users.find(x => x.username.toLowerCase() === u && x.pin === p);
+  if (!found) { document.getElementById('loginErr').textContent = 'Invalid username or PIN'; return; }
+  me = found;
+  document.getElementById('loginScreen').classList.add('hidden');
+  document.getElementById('topbar').classList.remove('hidden');
+  document.getElementById('mainWrap').classList.remove('hidden');
+  document.getElementById('chipName').textContent = me.name;
+  document.getElementById('chipAv').style.background = me.color;
+  document.getElementById('chipAv').textContent = me.name[0];
+  applyRole();
+  updateDBStatus();
+  go('dashboard');
+}
+
+function applyRole() {
+  const al = RTABS[me.role] || [];
+  document.querySelectorAll('.ntab').forEach(t => {
+    const s = t.dataset.sec;
+    if (s) t.classList.toggle('hidden', !al.includes(s));
+  });
+  document.querySelectorAll('.admin-tab').forEach(t => t.classList.toggle('hidden', me.role !== 'admin'));
+}
+
+function doLogout() {
+  if (!confirm('Sign out?')) return;
+  stopScan(); me = null; cart = [];
+  document.getElementById('loginScreen').classList.remove('hidden');
+  document.getElementById('topbar').classList.add('hidden');
+  document.getElementById('mainWrap').classList.add('hidden');
+  document.getElementById('lUser').value = '';
+  document.getElementById('lPin').value = '';
+  document.getElementById('loginErr').textContent = '';
+  renderChips();
+}
+
+// ═══════════════════════════════════════════════════
+// NAV
+// ═══════════════════════════════════════════════════
+function go(sec) {
+  const al = RTABS[me?.role] || [];
+  if (!al.includes(sec)) { toast('Access denied for your role', 'err'); return; }
+  document.querySelectorAll('.sec').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.ntab').forEach(t => t.classList.remove('active'));
+  document.getElementById('sec-' + sec)?.classList.add('active');
+  document.querySelectorAll('.ntab').forEach(t => { if (t.dataset.sec === sec) t.classList.add('active'); });
+  if (sec !== 'scanner') stopScan();
+  const fns = {
+    dashboard: renderDash,
+    pos: () => { renderPOS(); fillPOSCat(); fillPOSCusts(); },
+    inventory: renderInv,
+    customers: renderCusts,
+    orders: renderOrders,
+    expenses: renderExps,
+    qr: renderQR,
+    alerts: renderAlerts,
+    reports: renderReports,
+    users: renderUsers,
+    settings: loadSettings,
+  };
+  fns[sec]?.();
+}
+
+document.getElementById('navTabs').addEventListener('click', e => {
+  const t = e.target.closest('.ntab');
+  if (t?.dataset.sec) go(t.dataset.sec);
+});
+
+// ═══════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════
+function getCats() { return [...new Set(inv.map(i => i.category).filter(Boolean))].sort(); }
+
+function fillCat(id) {
+  const el = document.getElementById(id);
+  if (!el) return;
+  const v = el.value;
+  el.innerHTML = '<option value="">All Categories</option>' + getCats().map(c => `<option>${c}</option>`).join('');
+  el.value = v;
+}
+
+function updBadge() {
+  document.getElementById('alertBadge').textContent = inv.filter(i => i.qty <= (i.lowAt || 5)).length;
+}
+
+// ═══════════════════════════════════════════════════
+// DASHBOARD
+// ═══════════════════════════════════════════════════
+function renderDash() {
+  const hr = new Date().getHours();
+  const g = hr < 12 ? 'Good morning' : hr < 17 ? 'Good afternoon' : 'Good evening';
+  document.getElementById('dashGreet').textContent = `${g}, ${me?.name?.split(' ')[0]}! 👋`;
+  document.getElementById('dashDate').textContent = new Date().toLocaleDateString('en-US', { weekday:'long', year:'numeric', month:'long', day:'numeric' });
+
+  const ts = sales.filter(s => s.date === tod());
+  const tr = ts.reduce((a, s) => a + s.total, 0);
+  const tp = ts.reduce((a, s) => a + (s.profit || 0), 0);
+  const tv = inv.reduce((a, i) => a + i.qty * i.price, 0);
+  const al = inv.filter(i => i.qty <= (i.lowAt || 5)).length;
+
+  document.getElementById('dashStats').innerHTML = `
+    <div class="stat s-g"><div class="sl">Today Revenue</div><div class="sv">${fm(tr)}</div><div class="ss">${ts.length} transaction${ts.length !== 1 ? 's' : ''}</div></div>
+    <div class="stat s-t"><div class="sl">Today Profit</div><div class="sv">${fm(tp)}</div><div class="ss">after cost of goods</div></div>
+    <div class="stat s-b"><div class="sl">Inventory Value</div><div class="sv">${fm(tv)}</div><div class="ss">${inv.length} unique SKUs</div></div>
+    <div class="stat s-a"><div class="sl">Customers</div><div class="sv">${custs.length}</div><div class="ss">${custs.filter(c => getTier(c.points) !== 'bronze').length} loyalty members</div></div>
+    <div class="stat s-r"><div class="sl">Stock Alerts</div><div class="sv">${al}</div><div class="ss">items need attention</div></div>
+    <div class="stat s-p"><div class="sl">Pending Orders</div><div class="sv">${orders.filter(o => ['pending','ordered'].includes(o.status)).length}</div><div class="ss">supplier orders</div></div>
+  `;
+
+  if (activeShift) {
+    const ss = sales.filter(s => s.shiftId === activeShift.id);
+    const sr = ss.reduce((a, s) => a + s.total, 0);
+    const start = new Date(activeShift.startTs), now = new Date();
+    const mins = Math.floor((now - start) / 60000);
+    document.getElementById('shiftBar').innerHTML = `<div class="shift-bar"><span style="font-size:18px">⏱</span><div style="flex:1"><div style="font-weight:600;font-size:13.5px">Shift Active · ${Math.floor(mins/60)}h ${mins%60}m · ${ss.length} sales · ${fm(sr)}</div><div style="font-size:11.5px;color:var(--green)">Started ${activeShift.startTime} · Float: ${fm(activeShift.openFloat)}</div></div><button class="btn btn-sm br" onclick="openShiftModal()">End Shift</button></div>`;
+  } else {
+    document.getElementById('shiftBar').innerHTML = '';
+  }
+
+  const lows = inv.filter(i => i.qty <= (i.lowAt || 5)).slice(0, 7);
+  document.getElementById('dashLow').innerHTML = lows.length
+    ? lows.map(i => `<div class="ri" style="padding:6px 14px"><span>${i.name}</span><span class="rv" style="color:${i.qty === 0 ? 'var(--red)' : 'var(--yellow)'}">${i.qty} ${i.unit}</span></div>`).join('')
+    : '<div class="tm" style="padding:10px 14px;font-size:13px">✅ All levels healthy</div>';
+
+  const rec = [...sales].reverse().slice(0, 7);
+  document.getElementById('dashRecent').innerHTML = rec.length
+    ? rec.map(s => `<div class="ri" style="padding:6px 14px"><span>${s.time} <span class="tm" style="font-size:11px">${s.cashier || ''}</span></span><span class="rv">${fm(s.total)}</span></div>`).join('')
+    : '<div class="tm" style="padding:10px 14px;font-size:13px">No sales yet</div>';
+
+  drawChart();
+
+  const cv = {};
+  inv.forEach(i => { cv[i.category || 'Other'] = (cv[i.category || 'Other'] || 0) + i.qty * i.price; });
+  const mx = Math.max(...Object.values(cv), 1);
+  document.getElementById('dashCats').innerHTML = Object.entries(cv).sort((a, b) => b[1] - a[1]).slice(0, 6)
+    .map(([c, v]) => `<div class="ri" style="padding:6px 14px;flex-direction:column;align-items:start;gap:3px"><div style="display:flex;justify-content:space-between;width:100%"><span>${c}</span><span class="rv">${fm(v)}</span></div><div class="prog"><div class="pf" style="width:${(v/mx*100).toFixed(0)}%;background:var(--accent)"></div></div></div>`).join('');
+
+  updBadge();
+}
+
+function drawChart() {
+  const can = document.getElementById('salesChart');
+  if (!can) return;
+  const ctx = can.getContext('2d');
+  const W = can.offsetWidth || 360, H = 105;
+  can.width = W; can.height = H;
+  const days = [], labs = [];
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(); d.setDate(d.getDate() - i);
+    days.push(d.toISOString().slice(0, 10));
+    labs.push(d.toLocaleDateString('en-US', { weekday: 'short' }));
+  }
+  const vals = days.map(d => sales.filter(s => s.date === d).reduce((a, s) => a + s.total, 0));
+  const mx = Math.max(...vals, 1);
+  const bw = Math.floor((W - 48) / 7) - 4;
+  ctx.clearRect(0, 0, W, H);
+  vals.forEach((v, i) => {
+    const x = 24 + i * ((W - 48) / 7);
+    const bh = Math.max(3, (v / mx) * (H - 26));
+    const y = H - bh - 12;
+    ctx.fillStyle = i === 6 ? '#d4500a' : '#e8c8b8';
+    ctx.beginPath(); ctx.roundRect(x, y, bw, bh, 3); ctx.fill();
+    ctx.fillStyle = '#9898b0'; ctx.font = '9px Inter'; ctx.textAlign = 'center';
+    ctx.fillText(labs[i], x + bw / 2, H - 1);
+    if (v > 0) { ctx.fillStyle = '#0f0f1a'; ctx.font = 'bold 9px Inter'; ctx.fillText(fm(v), x + bw / 2, y - 3); }
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// POS
+// ═══════════════════════════════════════════════════
+function fillPOSCat() { fillCat('posCat'); fillCat('qrCat'); fillCat('invCat'); }
+
+function fillPOSCusts() {
+  const el = document.getElementById('posCust');
+  if (!el) return;
+  const v = el.value;
+  el.innerHTML = '<option value="">Walk-in Customer</option>' + custs.map(c => `<option value="${c.id}">${c.name} (${c.points || 0} pts)</option>`).join('');
+  el.value = v;
+}
+
+function renderPOS() {
+  const q = document.getElementById('posSearch').value.toLowerCase();
+  const cat = document.getElementById('posCat').value;
+  const data = inv.filter(i =>
+    i.qty > 0 &&
+    (!q || i.name.toLowerCase().includes(q) || (i.sku || '').toLowerCase().includes(q) || (i.barcode || '').includes(q)) &&
+    (!cat || i.category === cat)
+  );
+  document.getElementById('posTbody').innerHTML = data.map(i => `
+    <tr>
+      <td><strong>${i.name}</strong>${i.brand ? `<br><small class="tm">${i.brand}</small>` : ''}</td>
+      <td class="mono">${i.sku || '—'}</td>
+      <td class="mono bold">${fm(i.price)}</td>
+      <td><span style="color:${i.qty <= (i.lowAt||5) ? 'var(--yellow)' : 'inherit'}">${i.qty}</span> ${i.unit}</td>
+      <td><button class="btn btn-sm bp" onclick="addToCart('${i.id}')">+ Add</button></td>
+    </tr>`).join('') || '<tr><td colspan="5" style="text-align:center;color:var(--ink3);padding:28px">No in-stock products found</td></tr>';
+}
+
+function addToCart(id, qty = 1) {
+  const item = inv.find(x => x.id === id);
+  if (!item) return;
+  const ex = cart.find(x => x.id === id);
+  if (ex) {
+    if (ex.qty >= item.qty) { toast('Not enough stock', 'err'); return; }
+    ex.qty += qty;
+  } else {
+    cart.push({ id, name: item.name, price: item.price, cost: item.cost || 0, qty, unit: item.unit });
+  }
+  calcCart();
+  toast(`${item.name} added to cart`, 'ok');
+}
+
+function calcCart() {
+  const disc = parseFloat(document.getElementById('cDisc')?.value) || 0;
+  const tax  = parseFloat(document.getElementById('cTax')?.value)  || 0;
+  const sub  = cart.reduce((a, c) => a + c.price * c.qty, 0);
+  const da   = sub * disc / 100;
+  const ta   = (sub - da) * tax / 100;
+  const tot  = sub - da + ta;
+  const setEl = (id, v) => { const e = document.getElementById(id); if (e) e.textContent = v; };
+  setEl('cSub', fm(sub));
+  setEl('cTotal', fm(tot));
+  const cnt = cart.reduce((a, c) => a + c.qty, 0);
+  setEl('cartCnt', cnt ? `(${cnt} item${cnt !== 1 ? 's' : ''})` : '');
+  renderCartBody();
+}
+
+function renderCartBody() {
+  const el = document.getElementById('cartBody');
+  if (!el) return;
+  if (!cart.length) {
+    el.innerHTML = '<div class="empty-cart"><div style="font-size:28px">🛍️</div><div style="margin-top:6px">Add items to start a sale</div></div>';
+    return;
+  }
+  el.innerHTML = cart.map(c => `
+    <div class="ci">
+      <div class="cin">${c.name}<small>${fm(c.price)} each</small></div>
+      <div style="display:flex;align-items:center;gap:4px">
+        <button class="qb" onclick="chQ('${c.id}',-1)">−</button>
+        <span class="mono" style="min-width:18px;text-align:center">${c.qty}</span>
+        <button class="qb" onclick="chQ('${c.id}',1)">+</button>
+      </div>
+      <div class="cip">${fm(c.price * c.qty)}</div>
+      <button class="qb" onclick="rmC('${c.id}')" style="color:var(--red)">×</button>
+    </div>`).join('');
+}
+
+function chQ(id, d) {
+  const c = cart.find(x => x.id === id);
+  const item = inv.find(x => x.id === id);
+  if (!c || !item) return;
+  c.qty = Math.max(1, Math.min(c.qty + d, item.qty));
+  calcCart();
+}
+
+function rmC(id) { cart = cart.filter(x => x.id !== id); calcCart(); }
+
+function clearCart() {
+  cart = [];
+  ['cDisc', 'cTax'].forEach(f => { const e = document.getElementById(f); if (e) e.value = 0; });
+  calcCart();
+}
+
+function holdCart() {
+  if (!cart.length) { toast('Cart is empty', 'err'); return; }
+  held.push({ cart: [...cart], disc: document.getElementById('cDisc').value, tax: document.getElementById('cTax').value });
+  clearCart();
+  renderHoldBar();
+  toast('Cart held — start a new sale', 'info');
+}
+
+function renderHoldBar() {
+  const el = document.getElementById('holdBar');
+  if (!el) return;
+  el.innerHTML = held.length
+    ? held.map((h, i) => `<button class="btn btn-sm bs" style="margin-top:4px;width:100%" onclick="resumeHeld(${i})">Resume Hold ${i+1} (${h.cart.reduce((a,c)=>a+c.qty,0)} items)</button>`).join('')
+    : '';
+}
+
+function resumeHeld(i) {
+  const h = held.splice(i, 1)[0];
+  cart = h.cart;
+  document.getElementById('cDisc').value = h.disc;
+  document.getElementById('cTax').value = h.tax;
+  calcCart(); renderHoldBar();
+}
+
+function checkout() {
+  if (!cart.length) { toast('Cart is empty', 'err'); return; }
+  const disc    = parseFloat(document.getElementById('cDisc').value) || 0;
+  const tax     = parseFloat(document.getElementById('cTax').value)  || 0;
+  const sub     = cart.reduce((a, c) => a + c.price * c.qty, 0);
+  const da      = sub * disc / 100;
+  const ta      = (sub - da) * tax / 100;
+  const total   = sub - da + ta;
+  const profit  = cart.reduce((a, c) => a + (c.price - c.cost) * c.qty, 0) * (1 - disc / 100);
+  const custId  = document.getElementById('posCust')?.value || '';
+  const payment = document.getElementById('cPay')?.value || 'cash';
+
+  // Deduct stock
+  cart.forEach(c => {
+    const item = inv.find(x => x.id === c.id);
+    if (item) item.qty -= c.qty;
+  });
+
+  // Award loyalty points
+  if (custId) {
+    const cust = custs.find(x => x.id === custId);
+    if (cust) {
+      cust.points  = (cust.points || 0) + Math.floor(total * (cfg.ptsPerDollar || 10));
+      cust.spent   = (cust.spent  || 0) + total;
+      cust.visits  = (cust.visits || 0) + 1;
+    }
+  }
+
+  const sale = {
+    id: uid(), date: tod(), time: new Date().toLocaleTimeString(),
+    items: cart.map(c => ({ ...c })),
+    sub, disc, da, tax, ta, total, profit, payment,
+    cashier: me?.name, custId,
+    shiftId: activeShift?.id || null
+  };
+  sales.push(sale);
+  withLoading(async () => {
+    await saveSaleToDB(sale);
+    inv = await DB.getInventory();
+    updBadge(); renderPOS();
+  });
+  showRcpt(sale);
+  clearCart();
+  toast(`Sale of ${fm(total)} complete! 🎉`, 'ok');
+}
+
+// ═══════════════════════════════════════════════════
+// RECEIPT
+// ═══════════════════════════════════════════════════
+function showRcpt(s) {
+  const cust = s.custId ? custs.find(x => x.id === s.custId) : null;
+  const pts  = cust ? Math.floor(s.total * (cfg.ptsPerDollar || 10)) : 0;
+  const lines = (s.items || []).map(i => {
+    const n = i.name.length > 22 ? i.name.slice(0, 22) + '…' : i.name;
+    return `<div class="rr"><span>${n} ×${i.qty}</span><span>${fm(i.price * i.qty)}</span></div>`;
+  }).join('');
+  document.getElementById('rcptBody').innerHTML = `
+    <div class="rc"><strong>${cfg.name || 'StoreOS Store'}</strong><br>
+    <small>${cfg.addr || ''}</small><br>
+    <small>${s.date} · ${s.time}</small></div>
+    <hr class="rhr">
+    ${lines}
+    <hr class="rhr">
+    <div class="rr"><span>Subtotal</span><span>${fm(s.sub)}</span></div>
+    ${s.disc ? `<div class="rr"><span>Discount (${s.disc}%)</span><span>-${fm(s.da)}</span></div>` : ''}
+    ${s.tax  ? `<div class="rr"><span>Tax (${s.tax}%)</span><span>+${fm(s.ta)}</span></div>` : ''}
+    <hr class="rhr">
+    <div class="rr"><strong>TOTAL</strong><strong>${fm(s.total)}</strong></div>
+    <div class="rr" style="font-size:11px;color:#888"><span>Payment</span><span>${s.payment || 'cash'}</span></div>
+    ${cust ? `<hr class="rhr"><div class="rc" style="font-size:11px">👤 ${cust.name}<br>+${pts} pts earned · Total: ${(cust.points||0).toLocaleString()} pts<br><span style="color:#6030a0">${getTier(cust.points)} member</span></div>` : ''}
+    <hr class="rhr">
+    <div class="rc" style="font-size:11px">${cfg.footer || 'Thank you for shopping with us!'}<br>
+    <small style="color:#aaa">Ref: ${s.id} · Cashier: ${s.cashier || '—'}</small></div>`;
+  document.getElementById('rcptOv').classList.add('open');
+}
+
+function printRcpt() {
+  const c = document.getElementById('rcptBody').innerHTML;
+  const w = window.open('', '_blank', 'width=360,height=600');
+  if (!w) { toast('Please allow popups to print', 'err'); return; }
+  w.document.write(`<html><head><style>body{font-family:monospace;font-size:12px;padding:14px;max-width:285px;margin:auto}.rc{text-align:center}.rhr{border:none;border-top:1px dashed #ccc;margin:7px 0}.rr{display:flex;justify-content:space-between;margin:2px 0}@media print{@page{margin:4mm}}</style></head><body>${c}<script>window.print();window.close()<\/script></body></html>`);
+}
+
+function showSaleRcpt(id) {
+  const s = sales.find(x => x.id === id);
+  if (s) showRcpt(s);
+}
+
+// ═══════════════════════════════════════════════════
+// INVENTORY
+// ═══════════════════════════════════════════════════
+function srt(k) { if (iSort === k) iDir *= -1; else { iSort = k; iDir = 1; } renderInv(); }
+
+function renderInv() {
+  fillCat('invCat');
+  const q   = document.getElementById('invSrch')?.value.toLowerCase() || '';
+  const cat = document.getElementById('invCat')?.value  || '';
+  const stk = document.getElementById('invStk')?.value  || '';
+  iSort     = document.getElementById('invSrt')?.value  || iSort;
+  const soon = new Date(); soon.setDate(soon.getDate() + 30);
+  const ss   = soon.toISOString().slice(0, 10);
+
+  let data = inv.filter(i => {
+    if (q && !(i.name.toLowerCase().includes(q) || (i.sku||'').toLowerCase().includes(q) || (i.barcode||'').includes(q) || (i.category||'').toLowerCase().includes(q))) return false;
+    if (cat && i.category !== cat) return false;
+    if (stk === 'ok'  && i.qty <= (i.lowAt||5)) return false;
+    if (stk === 'low' && !(i.qty > 0 && i.qty <= (i.lowAt||5))) return false;
+    if (stk === 'out' && i.qty !== 0) return false;
+    if (stk === 'exp' && !(i.expiry && i.expiry <= ss)) return false;
+    return true;
+  });
+
+  data.sort((a, b) => {
+    let av = a[iSort] ?? '', bv = b[iSort] ?? '';
+    if (typeof av === 'string') av = av.toLowerCase();
+    if (typeof bv === 'string') bv = bv.toLowerCase();
+    return av < bv ? -iDir : av > bv ? iDir : 0;
+  });
+
+  document.getElementById('invSub').textContent = `${data.length} of ${inv.length} products`;
+  const canEdit = ['staff','manager','admin'].includes(me?.role);
+
+  document.getElementById('invTbody').innerHTML = data.map(i => {
+    const mg  = i.cost > 0 ? ((i.price - i.cost) / i.price * 100).toFixed(0) + '%' : '—';
+    const sp  = i.qty === 0 ? '<span class="pill pr">Out</span>' : i.qty <= (i.lowAt||5) ? '<span class="pill py">Low</span>' : '<span class="pill pg">OK</span>';
+    const ew  = i.expiry && i.expiry <= ss ? `<br><small style="color:var(--purple);font-size:10px">⚠️ Exp ${i.expiry}</small>` : '';
+    const lc  = i.loc ? `<br><small class="tm" style="font-size:10px">📍 ${i.loc}</small>` : '';
+    return `<tr>
+      <td class="mono">${i.sku || '—'}</td>
+      <td><strong>${i.name}</strong>${i.brand ? `<br><small class="tm">${i.brand}</small>` : ''}${lc}</td>
+      <td><span class="pill pb">${i.category || '—'}</span></td>
+      <td><strong style="color:${i.qty===0?'var(--red)':i.qty<=(i.lowAt||5)?'var(--yellow)':'inherit'}">${i.qty}</strong> ${i.unit}${ew}</td>
+      <td class="mono bold">${fm(i.price)}</td>
+      <td class="mono tm">${i.cost ? fm(i.cost) : '—'}</td>
+      <td class="mono">${mg}</td>
+      <td>${sp}</td>
+      <td>${canEdit ? `<div style="display:flex;gap:3px">
+        <button class="btn btn-sm bs" onclick="openItemModal('${i.id}')">✏️</button>
+        <button class="btn btn-sm bg" onclick="openRst('${i.id}')">📦</button>
+        <button class="btn btn-sm br" onclick="delItem('${i.id}')">🗑</button>
+      </div>` : '—'}</td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="9" style="text-align:center;color:var(--ink3);padding:32px">No items found</td></tr>';
+}
+
+function openItemModal(id) {
+  editItemId = id || null;
+  const i = id ? inv.find(x => x.id === id) : null;
+  document.getElementById('itemMT').textContent = id ? 'Edit Item' : 'Add Item';
+  const map = { name:'name', sku:'sku', bc:'barcode', brand:'brand', price:'price', cost:'cost', qty:'qty', exp:'expiry', sup:'supplier', loc:'loc', notes:'notes' };
+  Object.entries(map).forEach(([f, k]) => { document.getElementById('f_' + f).value = i?.[k] ?? ''; });
+  document.getElementById('f_cat').value  = i?.category || '';
+  document.getElementById('f_unit').value = i?.unit || 'pcs';
+  document.getElementById('f_low').value  = i?.lowAt ?? 5;
+  document.getElementById('itemOv').classList.add('open');
+}
+
+function saveItem() {
+  const name  = document.getElementById('f_name').value.trim();
+  const price = parseFloat(document.getElementById('f_price').value);
+  const qty   = parseInt(document.getElementById('f_qty').value);
+  if (!name)     { toast('Item name is required', 'err'); return; }
+  if (isNaN(price)) { toast('Enter a valid price', 'err'); return; }
+  if (isNaN(qty))   { toast('Enter a valid quantity', 'err'); return; }
+  const cat = document.getElementById('f_cat').value;
+  const sku = document.getElementById('f_sku').value.trim() || ((cat || 'IT').slice(0, 2).toUpperCase() + String(inv.length + 1).padStart(3, '0'));
+  const item = {
+    id: editItemId || uid(), sku, name, category: cat,
+    brand:    document.getElementById('f_brand').value.trim(),
+    price, cost: parseFloat(document.getElementById('f_cost').value) || 0, qty,
+    lowAt:    parseInt(document.getElementById('f_low').value) || 5,
+    unit:     document.getElementById('f_unit').value,
+    expiry:   document.getElementById('f_exp').value,
+    barcode:  document.getElementById('f_bc').value.trim(),
+    supplier: document.getElementById('f_sup').value.trim(),
+    loc:      document.getElementById('f_loc').value.trim(),
+    notes:    document.getElementById('f_notes').value.trim(),
+  };
+  withLoading(async () => {
+    await saveItemToDB(item);
+    toast(editItemId ? `"${name}" updated` : `"${name}" added`, 'ok');
+    closeOv('itemOv'); renderInv(); updBadge(); fillPOSCat();
+  });
+}
+
+function delItem(id) {
+  const i = inv.find(x => x.id === id);
+  if (!confirm(`Delete "${i.name}"? This cannot be undone.`)) return;
+  withLoading(async () => {
+    await deleteItemFromDB(id);
+    toast(`"${i.name}" deleted`);
+    renderInv(); updBadge();
+  });
+}
+
+function openRst(id) {
+  rstId = id;
+  const i = inv.find(x => x.id === id);
+  document.getElementById('rstName').textContent = `${i.name} — Current stock: ${i.qty} ${i.unit}`;
+  document.getElementById('rst_q').value = '';
+  document.getElementById('rst_n').value = '';
+  document.getElementById('rst_t').value = 'add';
+  document.getElementById('rstOv').classList.add('open');
+}
+
+function applyRst() {
+  const qty = parseInt(document.getElementById('rst_q').value);
+  if (isNaN(qty) || qty < 0) { toast('Enter a valid quantity', 'err'); return; }
+  const i = inv.find(x => x.id === rstId);
+  const t = document.getElementById('rst_t').value;
+  if (t === 'add')    i.qty += qty;
+  else if (t === 'remove') i.qty = Math.max(0, i.qty - qty);
+  else i.qty = qty;
+  withLoading(async () => {
+    await DB.updateInventoryQty(i.id, i.qty);
+    inv = await DB.getInventory();
+    closeOv('rstOv'); renderInv(); updBadge();
+    toast(`${i.name}: stock → ${i.qty} ${i.unit}`, 'ok');
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// CUSTOMERS & LOYALTY
+// ═══════════════════════════════════════════════════
+const TIERS = {
+  bronze:   { c:'#cd7f32', bg:'#fdf0e0' },
+  silver:   { c:'#888',    bg:'#f2f2f2' },
+  gold:     { c:'#9a7000', bg:'#fdf7e3' },
+  platinum: { c:'#6030a0', bg:'#f2eafa' },
+};
+
+function getTier(pts) {
+  if (pts >= (cfg.platPts   || 5000)) return 'platinum';
+  if (pts >= (cfg.goldPts   || 1500)) return 'gold';
+  if (pts >= (cfg.silverPts || 500))  return 'silver';
+  return 'bronze';
+}
+
+function renderCusts() {
+  fillPOSCusts();
+  const q  = document.getElementById('custSrch')?.value.toLowerCase() || '';
+  const tf = document.getElementById('custTier')?.value || '';
+  const data = custs.filter(c =>
+    (!q  || c.name.toLowerCase().includes(q) || (c.phone||'').includes(q) || (c.email||'').toLowerCase().includes(q)) &&
+    (!tf || getTier(c.points) === tf)
+  );
+  document.getElementById('custSub').textContent = `${data.length} of ${custs.length} customers`;
+
+  const tc = { bronze:0, silver:0, gold:0, platinum:0 };
+  custs.forEach(c => tc[getTier(c.points)]++);
+  document.getElementById('tierBox').innerHTML = Object.entries(TIERS).map(([tier, t]) => `
+    <div style="display:flex;align-items:center;gap:9px;padding:9px;background:${t.bg};border-radius:6px;margin-bottom:7px">
+      <div style="width:12px;height:12px;border-radius:50%;background:${t.c}"></div>
+      <div style="flex:1;font-size:13px;font-weight:600;color:${t.c};text-transform:capitalize">${tier}</div>
+      <div class="mono bold">${tc[tier]}</div>
+    </div>`).join('');
+
+  const ts = custs.reduce((a, c) => a + (c.spent || 0), 0);
+  const tp = custs.reduce((a, c) => a + (c.points || 0), 0);
+  document.getElementById('custStats').innerHTML = `
+    <div class="ri"><span>Total Customers</span><span class="rv">${custs.length}</span></div>
+    <div class="ri"><span>Total Points Issued</span><span class="rv">${tp.toLocaleString()}</span></div>
+    <div class="ri"><span>Total Customer Spend</span><span class="rv">${fm(ts)}</span></div>
+    <div class="ri"><span>Avg Spend per Visit</span><span class="rv">${fm(ts / (custs.reduce((a,c)=>a+(c.visits||0),0) || 1))}</span></div>
+    <div class="ri"><span>Redeemable Value</span><span class="rv">${fm(tp / (cfg.redeemRate || 100))}</span></div>`;
+
+  document.getElementById('custList').innerHTML = data.map(c => {
+    const tier = getTier(c.points), t = TIERS[tier];
+    const next = tier==='bronze'?cfg.silverPts||500:tier==='silver'?cfg.goldPts||1500:tier==='gold'?cfg.platPts||5000:null;
+    const pct  = next ? Math.min(100, (c.points / next) * 100) : 100;
+    return `<div class="cc">
+      <div class="cav" style="background:${t.c}">${c.name[0]}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px">
+          <strong style="font-size:13.5px">${c.name}</strong>
+          <span class="pill" style="background:${t.bg};color:${t.c}">${tier}</span>
+        </div>
+        <div class="tm" style="font-size:11.5px;margin-top:2px">${c.phone||''} ${c.email?'· '+c.email:''} · ${c.visits||0} visits</div>
+        <div style="display:flex;align-items:center;gap:7px;margin-top:5px">
+          <div class="loyalty-bar" style="flex:1"><div class="loyalty-fill" style="width:${pct}%;background:${t.c}"></div></div>
+          <span class="mono" style="font-size:11px;color:${t.c}">${(c.points||0).toLocaleString()} pts</span>
+        </div>
+      </div>
+      <div style="text-align:right">
+        <div class="mono bold" style="font-size:14px">${fm(c.spent||0)}</div>
+        <div class="tm" style="font-size:11px">total spent</div>
+        <div style="display:flex;gap:4px;margin-top:7px;justify-content:flex-end">
+          <button class="btn btn-sm bs" onclick="viewCust('${c.id}')">👁 View</button>
+          <button class="btn btn-sm bs" onclick="openCustModal('${c.id}')">✏️</button>
+          <button class="btn btn-sm br" onclick="delCust('${c.id}')">🗑</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('') || '<div class="tm" style="padding:40px;text-align:center">No customers found</div>';
+}
+
+function openCustModal(id) {
+  editCustId = id || null;
+  const c = id ? custs.find(x => x.id === id) : null;
+  document.getElementById('custMT').textContent = id ? 'Edit Customer' : 'Add Customer';
+  const map = { name:'name', phone:'phone', email:'email', dob:'dob', addr:'addr', notes:'notes' };
+  Object.entries(map).forEach(([f, k]) => { document.getElementById('c_' + f).value = c?.[k] ?? ''; });
+  document.getElementById('custOv').classList.add('open');
+}
+
+function saveCust() {
+  const name = document.getElementById('c_name').value.trim();
+  if (!name) { toast('Name is required', 'err'); return; }
+  const existing = editCustId ? custs.find(x => x.id === editCustId) : null;
+  const cust = {
+    id:      editCustId || uid(), name,
+    phone:   document.getElementById('c_phone').value.trim(),
+    email:   document.getElementById('c_email').value.trim(),
+    dob:     document.getElementById('c_dob').value,
+    addr:    document.getElementById('c_addr').value.trim(),
+    notes:   document.getElementById('c_notes').value.trim(),
+    points:  existing?.points  || 0,
+    spent:   existing?.spent   || 0,
+    visits:  existing?.visits  || 0,
+    joined:  existing?.joined  || tod(),
+  };
+  withLoading(async () => {
+    await saveCustomerToDB(cust);
+    toast(editCustId ? 'Customer updated' : `"${name}" added`, 'ok');
+    closeOv('custOv'); renderCusts();
+  });
+}
+
+function delCust(id) {
+  const c = custs.find(x => x.id === id);
+  if (!confirm(`Delete customer "${c.name}"?`)) return;
+  withLoading(async () => {
+    await deleteCustomerFromDB(id);
+    toast('Customer deleted');
+    renderCusts();
+  });
+}
+
+function viewCust(id) {
+  const c = custs.find(x => x.id === id);
+  if (!c) return;
+  const tier = getTier(c.points), t = TIERS[tier];
+  const cs = sales.filter(s => s.custId === id).slice(-6).reverse();
+  document.getElementById('custDtlTitle').textContent = c.name;
+  document.getElementById('custDtlBody').innerHTML = `
+    <div class="g2">
+      <div>
+        <div style="display:flex;align-items:center;gap:11px;margin-bottom:14px">
+          <div class="cav" style="background:${t.c};width:48px;height:48px;font-size:19px">${c.name[0]}</div>
+          <div><div style="font-size:15.5px;font-weight:700">${c.name}</div><div class="tm" style="font-size:12px">${c.phone||''} ${c.email?'· '+c.email:''}</div></div>
+        </div>
+        <div class="ri"><span>Tier</span><span class="pill" style="background:${t.bg};color:${t.c}">${tier}</span></div>
+        <div class="ri"><span>Points Balance</span><span class="rv" style="color:${t.c}">${(c.points||0).toLocaleString()} pts</span></div>
+        <div class="ri"><span>Redeemable Value</span><span class="rv">${fm((c.points||0) / (cfg.redeemRate||100))}</span></div>
+        <div class="ri"><span>Total Spent</span><span class="rv">${fm(c.spent||0)}</span></div>
+        <div class="ri"><span>Total Visits</span><span class="rv">${c.visits||0}</span></div>
+        <div class="ri"><span>Member Since</span><span class="rv">${c.joined||'—'}</span></div>
+        ${c.dob  ? `<div class="ri"><span>Birthday</span><span class="rv">${c.dob}</span></div>` : ''}
+        ${c.addr ? `<div class="ri"><span>Address</span><span class="rv" style="font-size:12px">${c.addr}</span></div>` : ''}
+        ${c.notes? `<div style="margin-top:10px;padding:9px;background:var(--paper);border-radius:6px;font-size:12.5px">${c.notes}</div>` : ''}
+        <div style="display:flex;gap:7px;margin-top:13px">
+          <button class="btn bg" onclick="adjPts('${c.id}')">± Points</button>
+          <button class="btn bs" onclick="openCustModal('${c.id}');closeOv('custDtlOv')">✏️ Edit</button>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--ink3);margin-bottom:9px">Recent Purchases</div>
+        ${cs.length
+          ? cs.map(s => `<div class="ri"><span>${s.date} <span class="tm" style="font-size:11px">${s.time}</span></span><span class="rv">${fm(s.total)}</span></div>`).join('')
+          : '<div class="tm" style="font-size:13px">No purchases yet</div>'}
+      </div>
+    </div>`;
+  document.getElementById('custDtlOv').classList.add('open');
+}
+
+function adjPts(id) {
+  const pts = parseInt(prompt('Adjust points (negative to deduct):'));
+  if (isNaN(pts)) return;
+  const c = custs.find(x => x.id === id);
+  c.points = Math.max(0, (c.points || 0) + pts);
+  withLoading(async () => {
+    await DB.updateCustomerPoints(c.id, c.points, c.spent, c.visits);
+    toast(`Points: ${c.points.toLocaleString()} pts`, 'ok');
+    closeOv('custDtlOv'); renderCusts();
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// SUPPLIER ORDERS
+// ═══════════════════════════════════════════════════
+function openOrderModal(id) {
+  editOrdId = id || null;
+  const o = id ? orders.find(x => x.id === id) : null;
+  document.getElementById('ordMT').textContent = id ? 'Edit Order' : 'New Supplier Order';
+  document.getElementById('o_sup').value  = o?.supplier || '';
+  document.getElementById('o_del').value  = o?.delivery || '';
+  document.getElementById('o_sts').value  = o?.status   || 'draft';
+  document.getElementById('o_ref').value  = o?.ref      || ('PO-' + (orders.length + 1).toString().padStart(3, '0'));
+  document.getElementById('o_nts').value  = o?.notes    || '';
+  renderOLines(o?.items || [{ invId:'', qty:1, cost:'', note:'' }]);
+  document.getElementById('ordOv').classList.add('open');
+}
+
+function renderOLines(lines) {
+  olCount = lines.length;
+  document.getElementById('oLines').innerHTML = lines.map((l, i) => `
+    <div style="display:grid;grid-template-columns:2fr 65px 80px 1fr auto;gap:6px;margin-bottom:7px;background:var(--paper);padding:7px;border-radius:6px">
+      <select style="padding:5px 7px;border:1.5px solid var(--border);border-radius:5px;font-family:'Inter',sans-serif;font-size:12px" id="ol_p_${i}" onchange="updOrdTot()">
+        <option value="">Select item…</option>
+        ${inv.map(x => `<option value="${x.id}" ${l.invId===x.id?'selected':''}>${x.name} (${x.sku})</option>`).join('')}
+      </select>
+      <input type="number" min="1" value="${l.qty||1}" id="ol_q_${i}" style="padding:5px 6px;border:1.5px solid var(--border);border-radius:5px;font-family:'IBM Plex Mono',monospace;font-size:12px" oninput="updOrdTot()" placeholder="Qty">
+      <input type="number" step="0.01" min="0" value="${l.cost||''}" id="ol_c_${i}" style="padding:5px 6px;border:1.5px solid var(--border);border-radius:5px;font-family:'IBM Plex Mono',monospace;font-size:12px" oninput="updOrdTot()" placeholder="Unit $">
+      <input type="text" value="${l.note||''}" id="ol_n_${i}" style="padding:5px 6px;border:1.5px solid var(--border);border-radius:5px;font-family:'Inter',sans-serif;font-size:12px" placeholder="Note">
+      <button onclick="rmOLine(${i})" style="background:var(--red-bg);color:var(--red);border:1.5px solid var(--red-bdr);border-radius:5px;padding:0 8px;cursor:pointer;font-size:15px">×</button>
+    </div>`).join('');
+  updOrdTot();
+}
+
+function addOLine()   { renderOLines([...collectOLines(), { invId:'', qty:1, cost:'', note:'' }]); }
+function rmOLine(i)   { const l = collectOLines(); l.splice(i, 1); renderOLines(l.length ? l : [{ invId:'', qty:1, cost:'', note:'' }]); }
+
+function collectOLines() {
+  const r = [];
+  for (let i = 0; i < olCount; i++) {
+    const p = document.getElementById('ol_p_' + i);
+    const q = document.getElementById('ol_q_' + i);
+    const c = document.getElementById('ol_c_' + i);
+    const n = document.getElementById('ol_n_' + i);
+    if (p) r.push({ invId: p.value, qty: parseInt(q?.value)||1, cost: parseFloat(c?.value)||0, note: n?.value||'' });
+  }
+  return r;
+}
+
+function updOrdTot() {
+  const l = collectOLines();
+  const t = l.reduce((a, x) => a + x.qty * x.cost, 0);
+  const el = document.getElementById('ordTot');
+  if (el) el.textContent = t > 0 ? `Order Total: ${fm(t)}` : '';
+}
+
+function saveOrder() {
+  const sup = document.getElementById('o_sup').value.trim();
+  if (!sup) { toast('Supplier name is required', 'err'); return; }
+  const lines = collectOLines().filter(l => l.invId);
+  if (!lines.length) { toast('Add at least one item', 'err'); return; }
+  const order = {
+    id: editOrdId || uid(), supplier: sup,
+    delivery:   document.getElementById('o_del').value,
+    status:     document.getElementById('o_sts').value,
+    ref:        document.getElementById('o_ref').value,
+    notes:      document.getElementById('o_nts').value,
+    items: lines, createdAt: tod(), createdBy: me?.name,
+  };
+  withLoading(async () => {
+    await saveOrderToDB(order);
+    toast(editOrdId ? 'Order updated' : 'Order created', 'ok');
+    closeOv('ordOv'); renderOrders();
+  });
+}
+
+function renderOrders() {
+  const sf = document.getElementById('ordSF')?.value  || '';
+  const q  = document.getElementById('ordSrch')?.value.toLowerCase() || '';
+  document.getElementById('ordSub').textContent = `${orders.length} total orders`;
+  const SC = { draft:'pgr', pending:'py', ordered:'pb', received:'pg', cancelled:'pr' };
+  const data = orders.filter(o =>
+    (!sf || o.status === sf) &&
+    (!q  || o.supplier.toLowerCase().includes(q) || o.items?.some(l => inv.find(x => x.id===l.invId)?.name.toLowerCase().includes(q)))
+  ).slice().reverse();
+  const canMgr = ['manager','admin'].includes(me?.role);
+
+  document.getElementById('ordList').innerHTML = data.map(o => {
+    const tot = o.items?.reduce((a, l) => a + l.qty * l.cost, 0) || 0;
+    return `<div class="ord-card">
+      <div class="ord-hdr" onclick="togOrd('${o.id}')">
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:13.5px">${o.supplier} ${o.ref?`<span class="tm" style="font-size:11px">#${o.ref}</span>`:''}</div>
+          <div class="tm" style="font-size:11px">${o.createdAt} · by ${o.createdBy||'—'}${o.delivery?' · Expected: '+o.delivery:''}</div>
+        </div>
+        <span class="pill ${SC[o.status]||'pgr'}">${o.status}</span>
+        <span class="mono bold" style="min-width:55px;text-align:right">${tot ? fm(tot) : '—'}</span>
+        <span class="tm" id="oa_${o.id}">▾</span>
+      </div>
+      <div class="ord-body hidden" id="ob_${o.id}">
+        <table class="oit">
+          <thead><tr><th>Item</th><th>SKU</th><th>Qty</th><th>Unit Cost</th><th>Subtotal</th><th>Note</th></tr></thead>
+          <tbody>${(o.items||[]).map(l => {
+            const item = inv.find(x => x.id === l.invId);
+            return `<tr><td>${item?.name||'Unknown'}</td><td class="mono">${item?.sku||'—'}</td><td>${l.qty} ${item?.unit||''}</td><td class="mono">${l.cost?fm(l.cost):'—'}</td><td class="mono bold">${l.cost?fm(l.qty*l.cost):'—'}</td><td class="tm">${l.note||''}</td></tr>`;
+          }).join('')}</tbody>
+        </table>
+        ${o.notes ? `<div class="tm" style="font-size:12px;margin-top:9px">📝 ${o.notes}</div>` : ''}
+        ${canMgr ? `<div style="display:flex;gap:6px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-sm bs" onclick="openOrderModal('${o.id}')">✏️ Edit</button>
+          <button class="btn btn-sm bb" onclick="setOS('${o.id}','ordered')">📤 Mark Ordered</button>
+          <button class="btn btn-sm bg" onclick="rcvOrder('${o.id}')">✅ Receive & Update Stock</button>
+          <button class="btn btn-sm br" onclick="setOS('${o.id}','cancelled')">✖ Cancel</button>
+        </div>` : ''}
+      </div>
+    </div>`;
+  }).join('') || '<div class="tm" style="text-align:center;padding:55px">No orders yet. Create one with "+ New Order".</div>';
+}
+
+function togOrd(id) {
+  const b = document.getElementById('ob_' + id), a = document.getElementById('oa_' + id);
+  b.classList.toggle('hidden');
+  a.textContent = b.classList.contains('hidden') ? '▾' : '▴';
+}
+
+function setOS(id, s) {
+  withLoading(async () => {
+    await updateOrderStatusInDB(id, s);
+    renderOrders();
+    toast(`Order marked as ${s}`, 'ok');
+  });
+}
+
+function rcvOrder(id) {
+  if (!confirm('Mark this order as received and update stock for all items?')) return;
+  const o = orders.find(x => x.id === id);
+  withLoading(async () => {
+    await receiveOrderInDB(o);
+    inv = await DB.getInventory();
+    renderOrders(); updBadge();
+    toast('Order received — stock updated! ✅', 'ok');
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// EXPENSES
+// ═══════════════════════════════════════════════════
+function openExpModal() {
+  document.getElementById('e_date').value = tod();
+  ['e_desc','e_amt','e_notes'].forEach(f => document.getElementById(f).value = '');
+  document.getElementById('expOv').classList.add('open');
+}
+
+function saveExp() {
+  const desc = document.getElementById('e_desc').value.trim();
+  const amt  = parseFloat(document.getElementById('e_amt').value);
+  if (!desc || isNaN(amt)) { toast('Description and amount required', 'err'); return; }
+  const exp = {
+    id: uid(), desc, amt,
+    category: document.getElementById('e_cat').value,
+    date:     document.getElementById('e_date').value,
+    pay:      document.getElementById('e_pay').value,
+    notes:    document.getElementById('e_notes').value.trim(),
+  };
+  withLoading(async () => {
+    await saveExpenseToDB(exp);
+    closeOv('expOv'); renderExps();
+    toast('Expense saved', 'ok');
+  });
+}
+
+function renderExps() {
+  const te  = exps.filter(e => e.date === tod());
+  const me2 = exps.filter(e => e.date?.slice(0,7) === tod().slice(0,7));
+  const ta  = exps.reduce((a, e) => a + e.amt, 0);
+  const tr2 = sales.filter(s => s.date === tod()).reduce((a, s) => a + s.total, 0);
+  const td  = te.reduce((a, e) => a + e.amt, 0);
+  const tp  = sales.reduce((a,s) => a+(s.profit||0), 0);
+  document.getElementById('expSub').textContent = `${exps.length} total expenses`;
+  document.getElementById('expStats').innerHTML = `
+    <div class="stat s-r"><div class="sl">Today Expenses</div><div class="sv">${fm(td)}</div><div class="ss">${te.length} items</div></div>
+    <div class="stat s-y"><div class="sl">This Month</div><div class="sv">${fm(me2.reduce((a,e)=>a+e.amt,0))}</div><div class="ss">${me2.length} items</div></div>
+    <div class="stat s-a"><div class="sl">All-Time Total</div><div class="sv">${fm(ta)}</div><div class="ss">cumulative</div></div>
+    <div class="stat s-${(tr2-td)>=0?'g':'r'}"><div class="sl">Today Net</div><div class="sv">${fm(tr2-td)}</div><div class="ss">revenue − expenses</div></div>`;
+  document.getElementById('expList').innerHTML = [...exps].reverse().slice(0, 10).map(e => `
+    <div class="exp-row">
+      <div><div style="font-weight:500">${e.desc}</div><div class="tm" style="font-size:11.5px">${e.date} · ${e.category} · ${e.pay}</div></div>
+      <div style="display:flex;align-items:center;gap:7px">
+        <span class="mono bold tr-c">${fm(e.amt)}</span>
+        <button class="btn btn-sm br" onclick="delExp('${e.id}')">🗑</button>
+      </div>
+    </div>`).join('') || '<div class="tm" style="padding:10px;font-size:13px">No expenses recorded</div>';
+  const cv = {};
+  exps.forEach(e => { cv[e.category||'Other'] = (cv[e.category||'Other']||0) + e.amt; });
+  const mx = Math.max(...Object.values(cv), 1);
+  document.getElementById('expCats').innerHTML = Object.entries(cv).sort((a,b) => b[1]-a[1]).map(([c,v]) => `
+    <div class="exp-row" style="flex-direction:column;gap:3px;padding-bottom:8px">
+      <div style="display:flex;justify-content:space-between;width:100%"><span>${c}</span><span class="rv tr-c">${fm(v)}</span></div>
+      <div class="prog"><div class="pf" style="width:${(v/mx*100).toFixed(0)}%;background:var(--red)"></div></div>
+    </div>`).join('') || '<div class="tm" style="padding:10px;font-size:13px">No data</div>';
+}
+
+function delExp(id) {
+  if (!confirm('Delete this expense?')) return;
+  withLoading(async () => {
+    await deleteExpenseFromDB(id);
+    toast('Expense deleted');
+    renderExps();
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// BARCODE SCANNER
+// ═══════════════════════════════════════════════════
+function startScan() {
+  if (!navigator.mediaDevices) { toast('Camera not supported in this browser', 'err'); document.getElementById('scanIn').focus(); return; }
+  navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+    .then(stream => {
+      scanStream = stream;
+      const v = document.getElementById('scanVid');
+      v.srcObject = stream; v.style.display = 'block';
+      document.getElementById('scanGhost').classList.add('hidden');
+      document.getElementById('scanLine').classList.remove('hidden');
+      document.getElementById('startBtn').classList.add('hidden');
+      document.getElementById('stopBtn').classList.remove('hidden');
+      document.getElementById('scanIn').focus();
+      toast('Camera active — USB/BT barcode scanners also work here', 'ok');
+    })
+    .catch(() => { toast('Camera access denied — use the text field below', 'err'); document.getElementById('scanIn').focus(); });
+}
+
+function stopScan() {
+  if (scanStream) { scanStream.getTracks().forEach(t => t.stop()); scanStream = null; }
+  const v = document.getElementById('scanVid');
+  if (v) { v.style.display = 'none'; v.srcObject = null; }
+  document.getElementById('scanGhost')?.classList.remove('hidden');
+  document.getElementById('scanLine')?.classList.add('hidden');
+  document.getElementById('startBtn')?.classList.remove('hidden');
+  document.getElementById('stopBtn')?.classList.add('hidden');
+}
+
+function doLookup() {
+  const val = document.getElementById('scanIn').value.trim();
+  if (!val) return;
+  let data; try { data = JSON.parse(val); } catch { data = null; }
+  const found = inv.find(i =>
+    i.barcode === val ||
+    i.sku === val ||
+    i.sku?.toLowerCase() === val.toLowerCase() ||
+    (data && (i.barcode === data.barcode || i.sku === data.sku))
+  );
+  document.getElementById('scanResult').textContent = val;
+  const card = document.getElementById('scanCard');
+  if (found) {
+    const pill = found.qty === 0 ? '<span class="pill pr">Out of Stock</span>' : found.qty <= (found.lowAt||5) ? '<span class="pill py">Low Stock</span>' : '<span class="pill pg">In Stock</span>';
+    card.innerHTML = `
+      <div class="card" style="padding:14px">
+        <div style="font-size:15px;font-weight:700;margin-bottom:3px">${found.name}</div>
+        <div class="tm" style="font-size:12px;margin-bottom:9px">${found.category} · ${found.brand||''} · SKU: ${found.sku}${found.loc?' · 📍'+found.loc:''}</div>
+        <div style="display:flex;gap:9px;align-items:center;margin-bottom:11px">
+          <span class="mono" style="font-size:20px;font-weight:700">${fm(found.price)}</span>
+          ${pill}
+          <span class="tm" style="font-size:12.5px">${found.qty} ${found.unit} in stock</span>
+        </div>
+        ${found.expiry ? `<div style="font-size:12px;color:var(--purple);margin-bottom:9px">📅 Expires: ${found.expiry}</div>` : ''}
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          ${found.qty > 0 ? `<button class="btn bp" onclick="addToCart('${found.id}');go('pos')">+ Add to Sale</button>` : ''}
+          <button class="btn bs" onclick="openRst('${found.id}')">📦 Adjust Stock</button>
+          <button class="btn bs" onclick="openItemModal('${found.id}')">✏️ Edit Item</button>
+        </div>
+      </div>`;
+    card.style.display = 'block';
+    toast(`Found: ${found.name}`, 'ok');
+  } else {
+    card.innerHTML = `
+      <div style="background:var(--red-bg);border:1px solid var(--red-bdr);border-radius:var(--radius);padding:14px;color:var(--red)">
+        ❌ No item found for "<strong>${val}</strong>"
+        <br><small style="margin-top:5px;display:block">
+          <a href="#" onclick="openItemModal();document.getElementById('f_bc').value='${val}';go('inventory');return false" style="color:var(--red);text-decoration:underline">Click to add as new item →</a>
+        </small>
+      </div>`;
+    card.style.display = 'block';
+  }
+  document.getElementById('scanIn').value = '';
+  document.getElementById('scanIn').focus();
+}
+
+// ═══════════════════════════════════════════════════
+// QR CODES
+// ═══════════════════════════════════════════════════
+function renderQR() {
+  fillCat('qrCat');
+  const q   = document.getElementById('qrSrch')?.value.toLowerCase() || '';
+  const cat = document.getElementById('qrCat')?.value || '';
+  const data = inv.filter(i =>
+    (!q   || i.name.toLowerCase().includes(q) || (i.sku||'').toLowerCase().includes(q)) &&
+    (!cat || i.category === cat)
+  );
+  const grid = document.getElementById('qrGrid');
+  grid.innerHTML = '';
+  data.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'qr-card';
+    card.innerHTML = `
+      <h4>${item.name}</h4>
+      <div class="qsku">${item.sku||'—'} · ${item.category}</div>
+      <div id="qr_${item.id}"></div>
+      <div style="font-size:11px;color:var(--ink3)">${fm(item.price)} · ${item.qty} ${item.unit}</div>
+      <button class="btn btn-sm bs" onclick="printOneQR('${item.id}')">🖨 Print</button>`;
+    grid.appendChild(card);
+    setTimeout(() => {
+      const el = document.getElementById('qr_' + item.id);
+      if (el && typeof QRCode !== 'undefined') {
+        new QRCode(el, {
+          text: JSON.stringify({ sku: item.sku, name: item.name, price: item.price, barcode: item.barcode || '' }),
+          width: 100, height: 100,
+          colorDark: '#0f0f1a', colorLight: '#ffffff',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+      }
+    }, 60);
+  });
+  if (!data.length) grid.innerHTML = '<div class="tm" style="padding:36px;text-align:center">No items to display</div>';
+}
+
+function printOneQR(id) {
+  const item = inv.find(x => x.id === id);
+  const el   = document.getElementById('qr_' + id);
+  const canvas = el?.querySelector('canvas');
+  const img    = canvas ? canvas.toDataURL() : '';
+  const w = window.open('', '_blank', 'width=300,height=360');
+  if (!w) { toast('Please allow popups to print QR', 'err'); return; }
+  w.document.write(`<html><body style="font-family:monospace;text-align:center;padding:16px"><h3 style="font-size:12px;margin:0 0 3px">${item.name}</h3><p style="font-size:10px;margin:0 0 5px">SKU: ${item.sku||'—'} | ${fm(item.price)}</p>${img?`<img src="${img}" width="100">`:'[QR]'}<p style="font-size:10px;margin:5px 0 0">${item.category} · ${item.qty} ${item.unit}${item.barcode?' · '+item.barcode:''}</p><script>window.print();window.close()<\/script></body></html>`);
+}
+
+function printAllQR() {
+  const imgs = [];
+  document.querySelectorAll('[id^="qr_"]').forEach(el => {
+    const c    = el.querySelector('canvas');
+    const card = el.closest('.qr-card');
+    const name = card?.querySelector('h4')?.textContent || '';
+    const sku  = card?.querySelector('.qsku')?.textContent || '';
+    if (c) imgs.push({ src: c.toDataURL(), name, sku });
+  });
+  const w = window.open('', '_blank');
+  if (!w) { toast('Please allow popups to print QR labels', 'err'); return; }
+  w.document.write(`<html><head><style>body{font-family:monospace}.g{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;padding:13px}.c{border:1px solid #ccc;padding:9px;text-align:center;border-radius:5px;page-break-inside:avoid}h4{font-size:10.5px;margin:0 0 2px}p{font-size:9.5px;margin:0}@media print{@page{margin:5mm}}</style></head><body><div class="g">${imgs.map(i=>`<div class="c"><h4>${i.name}</h4><p>${i.sku}</p><img src="${i.src}" width="82"></div>`).join('')}</div><script>window.print()<\/script></body></html>`);
+}
+
+// ═══════════════════════════════════════════════════
+// ALERTS
+// ═══════════════════════════════════════════════════
+function renderAlerts() {
+  const soon = new Date(); soon.setDate(soon.getDate() + 30);
+  const ss   = soon.toISOString().slice(0, 10);
+  const out  = inv.filter(i => i.qty === 0);
+  const low  = inv.filter(i => i.qty > 0 && i.qty <= (i.lowAt || 5));
+  const exp  = inv.filter(i => i.expiry && i.expiry <= ss && i.qty > 0 && !out.find(x=>x.id===i.id) && !low.find(x=>x.id===i.id));
+  const items = [
+    ...out.map(i => ({ ...i, _t: 'out' })),
+    ...low.map(i => ({ ...i, _t: 'low' })),
+    ...exp.map(i => ({ ...i, _t: 'exp' })),
+  ];
+  const el = document.getElementById('alertList');
+  if (!items.length) {
+    el.innerHTML = '<div style="text-align:center;color:var(--ink3);padding:60px;font-size:15px">✅ No alerts — all stock levels are healthy!</div>';
+    return;
+  }
+  el.innerHTML = items.map(i => `
+    <div class="alert-item ${i._t}">
+      <span style="font-size:18px">${{ out:'🚨', low:'⚠️', exp:'📅' }[i._t]}</span>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:13.5px">${i.name}</div>
+        <div class="tm" style="font-size:12px">
+          ${{ out:'OUT OF STOCK', low:`Only ${i.qty} ${i.unit} left (alert at ${i.lowAt})`, exp:`Expires ${i.expiry}` }[i._t]}
+          · SKU: ${i.sku||'—'}${i.loc?' · 📍'+i.loc:''}
+        </div>
+      </div>
+      <div style="display:flex;gap:5px">
+        <button class="btn btn-sm bg" onclick="openRst('${i.id}')">📦 Adjust</button>
+        ${i._t==='low'||i._t==='out' ? `<button class="btn btn-sm bb" onclick="openOrderModal();document.getElementById('o_sup').focus()">🚚 Order</button>` : ''}
+      </div>
+    </div>`).join('');
+}
+
+// ═══════════════════════════════════════════════════
+// REPORTS
+// ═══════════════════════════════════════════════════
+function renderReports() {
+  const tr2 = sales.reduce((a,s) => a+s.total, 0);
+  const tp  = sales.reduce((a,s) => a+(s.profit||0), 0);
+  const tc  = sales.reduce((a,s) => a+(s.sub-(s.profit||0)), 0);
+  const td  = sales.filter(s=>s.date===tod()).reduce((a,s) => a+s.total, 0);
+  const iv  = inv.reduce((a,i) => a+i.qty*i.price, 0);
+  const ic  = inv.reduce((a,i) => a+i.qty*(i.cost||0), 0);
+  const te  = exps.reduce((a,e) => a+e.amt, 0);
+  const am  = inv.filter(i=>i.cost>0).reduce((a,i)=>a+((i.price-i.cost)/i.price*100),0) / (inv.filter(i=>i.cost>0).length||1);
+  const is  = {}; sales.forEach(s => s.items?.forEach(i => { is[i.name]=(is[i.name]||0)+i.qty; }));
+  const cv  = {}; inv.forEach(i => { cv[i.category||'Other']=(cv[i.category||'Other']||0)+i.qty*i.price; });
+  const ev  = {}; exps.forEach(e => { ev[e.category||'Other']=(ev[e.category||'Other']||0)+e.amt; });
+  const pm  = { cash:0, card:0, mobile:0, credit:0 };
+  sales.forEach(s => { pm[s.payment||'cash']=(pm[s.payment||'cash']||0)+s.total; });
+
+  document.getElementById('reportGrid').innerHTML = `
+    <div class="rc2"><h3>Sales Summary</h3>
+      <div class="ri"><span>Total Revenue</span><span class="rv">${fm(tr2)}</span></div>
+      <div class="ri"><span>Total Profit</span><span class="rv tg">${fm(tp)}</span></div>
+      <div class="ri"><span>Today's Revenue</span><span class="rv">${fm(td)}</span></div>
+      <div class="ri"><span>Total Transactions</span><span class="rv">${sales.length}</span></div>
+      <div class="ri"><span>Average Sale Value</span><span class="rv">${fm(tr2/(sales.length||1))}</span></div>
+    </div>
+    <div class="rc2"><h3>Inventory</h3>
+      <div class="ri"><span>Total SKUs</span><span class="rv">${inv.length}</span></div>
+      <div class="ri"><span>Value (selling)</span><span class="rv">${fm(iv)}</span></div>
+      <div class="ri"><span>Value (cost)</span><span class="rv">${fm(ic)}</span></div>
+      <div class="ri"><span>Potential Profit</span><span class="rv tg">${fm(iv-ic)}</span></div>
+      <div class="ri"><span>Average Margin</span><span class="rv">${am.toFixed(1)}%</span></div>
+    </div>
+    <div class="rc2"><h3>Profit & Loss</h3>
+      <div class="ri"><span>Sales Revenue</span><span class="rv">${fm(tr2)}</span></div>
+      <div class="ri"><span>Cost of Goods</span><span class="rv tr-c">−${fm(tc)}</span></div>
+      <div class="ri"><span>Total Expenses</span><span class="rv tr-c">−${fm(te)}</span></div>
+      <hr style="border:none;border-top:1px solid var(--border);margin:7px 0">
+      <div class="ri"><span style="font-weight:700">Net Profit</span><span class="rv" style="font-size:15px;color:${tp-te>=0?'var(--green)':'var(--red)'}">${fm(tp-te)}</span></div>
+    </div>
+    <div class="rc2"><h3>Customers</h3>
+      <div class="ri"><span>Total Customers</span><span class="rv">${custs.length}</span></div>
+      <div class="ri"><span>Total Points Issued</span><span class="rv">${custs.reduce((a,c)=>a+(c.points||0),0).toLocaleString()}</span></div>
+      <div class="ri"><span>Total Customer Spend</span><span class="rv">${fm(custs.reduce((a,c)=>a+(c.spent||0),0))}</span></div>
+      <div class="ri"><span>Avg Spend/Customer</span><span class="rv">${fm(custs.reduce((a,c)=>a+(c.spent||0),0)/(custs.length||1))}</span></div>
+    </div>
+    <div class="rc2"><h3>Payment Methods</h3>
+      ${Object.entries(pm).map(([m,v])=>`<div class="ri"><span style="text-transform:capitalize">${m}</span><span class="rv">${fm(v)}</span></div>`).join('')}
+    </div>
+    <div class="rc2"><h3>Top Selling Products</h3>
+      ${Object.entries(is).sort((a,b)=>b[1]-a[1]).slice(0,6).map(([n,q])=>`<div class="ri"><span>${n}</span><span class="rv">${q} sold</span></div>`).join('')||'<div class="tm" style="font-size:13px;padding:6px 0">No sales recorded yet</div>'}
+    </div>
+    <div class="rc2"><h3>Inventory by Category</h3>
+      ${Object.entries(cv).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="ri"><span>${c}</span><span class="rv">${fm(v)}</span></div>`).join('')}
+    </div>
+    <div class="rc2"><h3>Expenses by Category</h3>
+      ${Object.entries(ev).sort((a,b)=>b[1]-a[1]).map(([c,v])=>`<div class="ri"><span>${c}</span><span class="rv tr-c">${fm(v)}</span></div>`).join('')||'<div class="tm" style="font-size:13px;padding:6px 0">No expenses yet</div>'}
+    </div>
+    <div class="rc2"><h3>Stock Health</h3>
+      <div class="ri"><span>In Stock (healthy)</span><span class="rv tg">${inv.filter(i=>i.qty>(i.lowAt||5)).length}</span></div>
+      <div class="ri"><span>Low Stock</span><span class="rv ty">${inv.filter(i=>i.qty>0&&i.qty<=(i.lowAt||5)).length}</span></div>
+      <div class="ri"><span>Out of Stock</span><span class="rv tr-c">${inv.filter(i=>i.qty===0).length}</span></div>
+      <div class="ri"><span>Expiring Soon (30d)</span><span class="rv" style="color:var(--purple)">${(()=>{const s=new Date();s.setDate(s.getDate()+30);const ss2=s.toISOString().slice(0,10);return inv.filter(i=>i.expiry&&i.expiry<=ss2&&i.qty>0).length;})()}</span></div>
+      <div class="ri"><span>Pending Orders</span><span class="rv">${orders.filter(o=>['pending','ordered'].includes(o.status)).length}</span></div>
+    </div>`;
+  renderHist();
+}
+
+function renderHist() {
+  const f = document.getElementById('histF')?.value || 'all';
+  let data = [...sales].reverse();
+  if (f === 'today') data = data.filter(s => s.date === tod());
+  else if (f === 'week')  { const w = new Date(); w.setDate(w.getDate()-7); data = data.filter(s => s.date >= w.toISOString().slice(0,10)); }
+  else if (f === 'month') data = data.filter(s => s.date?.slice(0,7) === tod().slice(0,7));
+  document.getElementById('salesHistTbody').innerHTML = data.map(s => {
+    const cust = s.custId ? custs.find(x => x.id === s.custId) : null;
+    return `<tr>
+      <td>${s.date}</td>
+      <td class="mono">${s.time}</td>
+      <td>${cust ? `<span class="pill pt">${cust.name}</span>` : '<span class="tm">Walk-in</span>'}</td>
+      <td class="tm">${s.cashier||'—'}</td>
+      <td><span class="pill pgr">${s.payment||'cash'}</span></td>
+      <td>${s.items?.length||0}</td>
+      <td class="mono">${s.disc?s.disc+'%':'—'}</td>
+      <td class="mono">${s.tax?s.tax+'%':'—'}</td>
+      <td class="mono bold">${fm(s.total)}</td>
+      <td><button class="btn btn-sm bs" onclick="showSaleRcpt('${s.id}')">🧾</button></td>
+    </tr>`;
+  }).join('') || '<tr><td colspan="10" style="text-align:center;color:var(--ink3);padding:28px">No sales for this period</td></tr>';
+}
+
+// ═══════════════════════════════════════════════════
+// USERS
+// ═══════════════════════════════════════════════════
+function openUserModal(id) {
+  editUserId = id || null;
+  const u = id ? users.find(x => x.id === id) : null;
+  document.getElementById('userMT').textContent = id ? 'Edit User' : 'Add User';
+  document.getElementById('u_name').value  = u?.name     || '';
+  document.getElementById('u_user').value  = u?.username || '';
+  document.getElementById('u_pin').value   = u?.pin      || '';
+  document.getElementById('u_role').value  = u?.role     || 'cashier';
+  document.getElementById('u_color').value = u?.color    || '#d4500a';
+  document.getElementById('userOv').classList.add('open');
+}
+
+function saveUser() {
+  const name  = document.getElementById('u_name').value.trim();
+  const uname = document.getElementById('u_user').value.trim().toLowerCase();
+  const pin   = document.getElementById('u_pin').value;
+  if (!name || !uname || !pin) { toast('All fields are required', 'err'); return; }
+  if (!editUserId && users.find(u => u.username === uname)) { toast('Username already exists', 'err'); return; }
+  const user = {
+    id: editUserId || uid(), name, username: uname, pin,
+    role:  document.getElementById('u_role').value,
+    color: document.getElementById('u_color').value,
+  };
+  withLoading(async () => {
+    await saveUserToDB(user);
+    toast(editUserId ? 'User updated' : `"${name}" added`, 'ok');
+    closeOv('userOv'); renderUsers(); renderChips();
+  });
+}
+
+function renderUsers() {
+  const RL = { cashier:'Cashier', staff:'Staff', manager:'Manager', admin:'Admin' };
+  const RC = { cashier:'pgr', staff:'pg', manager:'pb', admin:'pr' };
+  document.getElementById('userList').innerHTML = users.map(u => `
+    <div class="cc">
+      <div class="cav" style="background:${u.color||'#888'}">${u.name[0]}</div>
+      <div style="flex:1">
+        <div style="font-weight:600;font-size:13.5px">${u.name}</div>
+        <div class="tm" style="font-size:12px">@${u.username} · <span class="pill ${RC[u.role]}">${RL[u.role]}</span></div>
+      </div>
+      <div style="display:flex;gap:5px;align-items:center">
+        <button class="btn btn-sm bs" onclick="openUserModal('${u.id}')">✏️ Edit</button>
+        ${u.id !== me?.id ? `<button class="btn btn-sm br" onclick="delUser('${u.id}')">🗑</button>` : '<span class="tm" style="font-size:11px;padding:3px 6px">You</span>'}
+      </div>
+    </div>`).join('');
+}
+
+function delUser(id) {
+  if (id === me?.id) { toast("You can't delete your own account", 'err'); return; }
+  const u = users.find(x => x.id === id);
+  if (!confirm(`Delete user "${u.name}"?`)) return;
+  withLoading(async () => {
+    await deleteUserFromDB(id);
+    renderUsers(); renderChips();
+    toast('User deleted');
+  });
+}
+
+// ═══════════════════════════════════════════════════
+// SHIFT MANAGEMENT
+// ═══════════════════════════════════════════════════
+function openShiftModal() {
+  if (activeShift) {
+    const ss   = sales.filter(s => s.shiftId === activeShift.id);
+    const sr   = ss.reduce((a, s) => a + s.total, 0);
+    const start = new Date(activeShift.startTs), now = new Date();
+    const mins  = Math.floor((now - start) / 60000);
+    document.getElementById('shiftMT').textContent  = 'End Shift';
+    document.getElementById('shiftBtn').textContent = 'End Shift';
+    document.getElementById('sh_float').value    = activeShift.openFloat || 0;
+    document.getElementById('sh_float').disabled = true;
+    document.getElementById('sh_notes').value    = '';
+    document.getElementById('shiftSummary').innerHTML = `
+      <div style="background:var(--green-bg);border:1px solid var(--green-bdr);border-radius:7px;padding:13px">
+        <div style="font-weight:600;margin-bottom:8px">Shift Summary</div>
+        <div class="ri" style="border-color:var(--green-bdr)"><span>Cashier</span><span>${activeShift.cashier||'—'}</span></div>
+        <div class="ri" style="border-color:var(--green-bdr)"><span>Started</span><span>${activeShift.startTime}</span></div>
+        <div class="ri" style="border-color:var(--green-bdr)"><span>Duration</span><span>${Math.floor(mins/60)}h ${mins%60}m</span></div>
+        <div class="ri" style="border-color:var(--green-bdr)"><span>Total Sales</span><span>${ss.length}</span></div>
+        <div class="ri" style="border-color:var(--green-bdr)"><span>Revenue</span><span class="bold tg">${fm(sr)}</span></div>
+        <div class="ri"><span>Opening Float</span><span>${fm(activeShift.openFloat)}</span></div>
+      </div>`;
+  } else {
+    document.getElementById('shiftMT').textContent  = 'Start Shift';
+    document.getElementById('shiftBtn').textContent = 'Start Shift';
+    document.getElementById('sh_float').value    = '';
+    document.getElementById('sh_float').disabled = false;
+    document.getElementById('sh_notes').value    = '';
+    document.getElementById('shiftSummary').innerHTML = '';
+  }
+  document.getElementById('shiftOv').classList.add('open');
+}
+
+function toggleShift() {
+  if (activeShift) {
+    const ss = sales.filter(s => s.shiftId === activeShift.id);
+    const endedShift = {
+      ...activeShift,
+      endTime: new Date().toLocaleTimeString(),
+      endTs:   new Date().toISOString(),
+      sales:   ss.length,
+      revenue: ss.reduce((a, s) => a + s.total, 0),
+    };
+    shifts.push(endedShift);
+    activeShift = null;
+    localStorage.removeItem('sos_ashf');
+    withLoading(async () => {
+      await saveShiftToDB(endedShift);
+      LS.set('ashf', null);
+    });
+    closeOv('shiftOv');
+    toast('Shift ended — report saved', 'ok');
+    renderDash();
+  } else {
+    activeShift = {
+      id: uid(),
+      startTime:  new Date().toLocaleTimeString(),
+      startTs:    new Date().toISOString(),
+      openFloat:  parseFloat(document.getElementById('sh_float').value) || 0,
+      cashier:    me?.name,
+      notes:      document.getElementById('sh_notes').value,
+    };
+    LS.set('ashf', activeShift);
+    withLoading(async () => { await saveShiftToDB(activeShift); });
+    closeOv('shiftOv');
+    toast('Shift started! 🟢', 'ok');
+    renderDash();
+  }
+}
+
+// ═══════════════════════════════════════════════════
+// SETTINGS
+// ═══════════════════════════════════════════════════
+function loadSettings() {
+  document.getElementById('s_name').value  = cfg.name   || '';
+  document.getElementById('s_addr').value  = cfg.addr   || '';
+  document.getElementById('s_phone').value = cfg.phone  || '';
+  document.getElementById('s_footer').value= cfg.footer || '';
+  document.getElementById('s_pts').value   = cfg.ptsPerDollar || 10;
+  document.getElementById('s_sil').value   = cfg.silverPts    || 500;
+  document.getElementById('s_gld').value   = cfg.goldPts      || 1500;
+  document.getElementById('s_plt').value   = cfg.platPts      || 5000;
+  document.getElementById('s_rdm').value   = cfg.redeemRate   || 100;
+}
+
+function saveSettings() {
+  cfg = { ...cfg,
+    name:   document.getElementById('s_name').value,
+    addr:   document.getElementById('s_addr').value,
+    phone:  document.getElementById('s_phone').value,
+    footer: document.getElementById('s_footer').value,
+  };
+  withLoading(async () => {
+    await saveConfigToDB(cfg);
+    toast('Settings saved ✅', 'ok');
+  });
+}
+
+function saveLoyalty() {
+  cfg = { ...cfg,
+    ptsPerDollar: parseInt(document.getElementById('s_pts').value) || 10,
+    silverPts:    parseInt(document.getElementById('s_sil').value) || 500,
+    goldPts:      parseInt(document.getElementById('s_gld').value) || 1500,
+    platPts:      parseInt(document.getElementById('s_plt').value) || 5000,
+    redeemRate:   parseInt(document.getElementById('s_rdm').value) || 100,
+  };
+  withLoading(async () => {
+    await saveConfigToDB(cfg);
+    toast('Loyalty settings saved ✅', 'ok');
+  });
+}
+
+function exportAll() {
+  const d = JSON.stringify({ inv, sales, orders, users: users.map(u=>({...u,pin:'***'})), custs, exps, shifts, cfg, db_mode: DB_MODE }, null, 2);
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(new Blob([d], { type: 'application/json' })),
+    download: 'storeos_backup_' + tod() + '.json'
+  });
+  a.click();
+  toast('Full backup exported', 'ok');
+}
+
+function importAll() {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.json';
+  input.onchange = e => {
+    const f = e.target.files[0]; if (!f) return;
+    const r = new FileReader();
+    r.onload = ev => {
+      try {
+        const d = JSON.parse(ev.target.result);
+        if (!confirm('⚠️ This will replace ALL current data. Continue?')) return;
+        if (d.inv)    inv  = d.inv;
+        if (d.sales)  sales = d.sales;
+        if (d.orders) orders = d.orders;
+        if (d.custs)  custs = d.custs;
+        if (d.exps)   exps  = d.exps;
+        if (d.cfg)    cfg   = { ...cfg, ...d.cfg };
+        save(); renderDash(); updBadge();
+        toast('Data imported successfully', 'ok');
+      } catch { toast('Invalid JSON file', 'err'); }
+    };
+    r.readAsText(f);
+  };
+  input.click();
+}
+
+function clearAll() {
+  if (!confirm('⚠️ This will permanently delete ALL data. Are you absolutely sure?')) return;
+  if (!confirm('Final confirmation — this CANNOT be undone. Delete everything?')) return;
+  inv = []; sales = []; orders = []; custs = []; exps = []; shifts = [];
+  activeShift = null;
+  // Clear localStorage
+  ['inv','sal','ord','usr','cst','exp','shf','ashf','cfg'].forEach(k => localStorage.removeItem('sos_'+k));
+  renderDash(); updBadge();
+  toast('All local data cleared — refresh to reload from DB', 'ok');
+}
+
+// ═══════════════════════════════════════════════════
+// CSV IMPORT / EXPORT
+// ═══════════════════════════════════════════════════
+function expCSV() {
+  const cols = ['sku','name','category','brand','price','cost','qty','unit','lowAt','expiry','barcode','supplier','loc','notes'];
+  const csv  = [cols.join(','), ...inv.map(i => cols.map(c => `"${(i[c]??'').toString().replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a    = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(new Blob([csv], { type:'text/csv' })),
+    download: 'inventory_' + tod() + '.csv'
+  });
+  a.click(); toast('Inventory CSV exported', 'ok');
+}
+
+function expSalesCSV() {
+  const cols = ['id','date','time','cashier','payment','sub','disc','tax','total','profit'];
+  const csv  = [cols.join(','), ...sales.map(s => cols.map(c => `"${(s[c]??'').toString().replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a    = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(new Blob([csv], { type:'text/csv' })),
+    download: 'sales_' + tod() + '.csv'
+  });
+  a.click(); toast('Sales CSV exported', 'ok');
+}
+
+function expExpCSV() {
+  const cols = ['id','date','desc','category','amt','pay','notes'];
+  const csv  = [cols.join(','), ...exps.map(e => cols.map(c => `"${(e[c]??'').toString().replace(/"/g,'""')}"`).join(','))].join('\n');
+  const a    = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(new Blob([csv], { type:'text/csv' })),
+    download: 'expenses_' + tod() + '.csv'
+  });
+  a.click(); toast('Expenses CSV exported', 'ok');
+}
+
+function impCSVModal() { document.getElementById('impOv').classList.add('open'); }
+
+function doImpCSV() {
+  const file = document.getElementById('csvFile').files[0];
+  if (!file) { toast('Please select a CSV file', 'err'); return; }
+  const r = new FileReader();
+  r.onload = e => {
+    const lines   = e.target.result.split('\n').filter(l => l.trim());
+    const headers = lines[0].split(',').map(h => h.replace(/"/g,'').trim());
+    const items   = lines.slice(1).map(line => {
+      const vals = line.match(/(".*?"|[^,]+)(?=,|$)/g) || [];
+      const obj  = { id: uid() };
+      headers.forEach((h, i) => { obj[h] = (vals[i] || '').replace(/^"|"$/g,'').trim(); });
+      if (obj.price) obj.price = parseFloat(obj.price) || 0;
+      if (obj.cost)  obj.cost  = parseFloat(obj.cost)  || 0;
+      if (obj.qty)   obj.qty   = parseInt(obj.qty)      || 0;
+      if (obj.lowAt) obj.lowAt = parseInt(obj.lowAt)    || 5;
+      return obj;
+    }).filter(i => i.name);
+    inv = [...inv, ...items];
+    save(); closeOv('impOv'); renderInv(); fillPOSCat();
+    toast(`${items.length} items imported successfully`, 'ok');
+  };
+  r.readAsText(file);
+}
+
+// ═══════════════════════════════════════════════════
+// OVERLAY & TOAST
+// ═══════════════════════════════════════════════════
+function closeOv(id) { document.getElementById(id).classList.remove('open'); }
+
+document.querySelectorAll('.ov').forEach(o => o.addEventListener('click', e => {
+  if (e.target === o) o.classList.remove('open');
+}));
+
+let toastTimer;
+function toast(msg, t = '') {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = 'show' + ({ ok:' ok', err:' err', info:' info' }[t] || '');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.className = '', 3500);
+}
+
+// ═══════════════════════════════════════════════════
+// HELPERS: withLoading wrapper
+// ═══════════════════════════════════════════════════
+async function withLoading(fn) {
+  try { await fn(); }
+  catch (e) { console.error('DB op failed:', e); toast('Operation failed: ' + e.message, 'err'); }
+}
+
+// ═══════════════════════════════════════════════════
+// INIT — triggered by db_layer.js after DB ready
+// ═══════════════════════════════════════════════════
+// Entry point: check if DB is configured, show setup or load
+(function boot() {
+  const mode = localStorage.getItem('db_mode');
+  if (!mode) {
+    // First visit — show setup
+    document.addEventListener('DOMContentLoaded', () => showSetupScreen());
+  } else {
+    DB_MODE = mode;
+    SUPABASE_URL = localStorage.getItem('sb_url') || '';
+    SUPABASE_KEY = localStorage.getItem('sb_key') || '';
+    document.addEventListener('DOMContentLoaded', () => initApp());
+  }
+})();
+
+
+
+
+  // ── PWA: Install prompt ──────────────────────────────────
+  let deferredInstallPrompt = null;
+  window.addEventListener('beforeinstallprompt', e => {
+    e.preventDefault();
+    deferredInstallPrompt = e;
+    setTimeout(showInstallBanner, 4000);
+  });
+  window.addEventListener('appinstalled', () => {
+    hidePWABanners();
+    toast('StoreOS Pro installed! Launch from home screen 🎉', 'ok');
+    deferredInstallPrompt = null;
+  });
+
+  function showInstallBanner() {
+    if (!deferredInstallPrompt) return;
+    const el = document.getElementById('pwaInstallBanner');
+    if (el) el.style.transform = 'translateY(0)';
+  }
+  function showPWAUpdateBanner() {
+    const el = document.getElementById('pwaUpdateBanner');
+    if (el) el.style.transform = 'translateY(0)';
+  }
+  function hidePWABanners() {
+    ['pwaInstallBanner','pwaUpdateBanner'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.transform = id === 'pwaInstallBanner' ? 'translateY(200px)' : 'translateY(-120px)';
+    });
+  }
+  async function installPWA() {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    const { outcome } = await deferredInstallPrompt.userChoice;
+    if (outcome === 'accepted') toast('Installing StoreOS Pro…', 'ok');
+    deferredInstallPrompt = null;
+    hidePWABanners();
+  }
+  function reloadForUpdate() { window.location.reload(); }
+
+
+
+  // ── PWA: Service Worker ─────────────────────────────────
+  // NOTE: SW requires the file to be served from a web server (not blob/file://).
+  // When deployed to Netlify / Vercel / your hosting, the SW registers automatically.
+  (function registerSW() {
+    if (!('serviceWorker' in navigator)) return;
+
+    // Try to register /sw.js (works when deployed as a real site)
+    // Falls back silently if running locally or in sandbox
+    const swContent = [
+      'const C="storeos-v3";',
+      'self.addEventListener("install",e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(["./"])));self.skipWaiting();});',
+      'self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))));self.clients.claim();});',
+      'self.addEventListener("fetch",e=>{if(e.request.method!=="GET")return;e.respondWith(fetch(e.request).then(r=>{const c=r.clone();caches.open(C).then(ca=>ca.put(e.request,c));return r;}).catch(()=>caches.match(e.request)));});'
+    ].join('\n');
+
+    // Method 1: Try registering sw.js if it exists alongside the HTML file
+    fetch('./sw.js', { method: 'HEAD' })
+      .then(r => {
+        if (r.ok) {
+          return navigator.serviceWorker.register('./sw.js');
+        }
+        // Method 2: Use a base64 data URI (works in most real browsers when deployed)
+        const b64 = btoa(unescape(encodeURIComponent(swContent)));
+        const dataUrl = 'data:application/javascript;base64,' + b64;
+        return navigator.serviceWorker.register(dataUrl, { scope: './' });
+      })
+      .then(reg => {
+        if (!reg) return;
+        console.log('[StoreOS] SW registered ✅');
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+              showPWAUpdateBanner();
+            }
+          });
+        });
+      })
+      .catch(() => {
+        // SW not supported in this environment — app still works fully online
+        console.info('[StoreOS] SW not registered (sandbox/local env) — app works online normally');
+      });
+  })();
+
+</script>
+</body>
+</html>
